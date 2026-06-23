@@ -292,12 +292,14 @@ const LINE=[ // existing -196 line, real flavors, palate-space coords (x: tart->
   {n:'Kiwi',        x:.46,y:.66,col:'#6E8F4E'},
 ];
 const GUAVA={n:'-196 Guava',x:.80,y:.83,col:C.accent};
-const COMPET=[ // real competitors + illustrative steal-share
-  {n:'High Noon Cherry',   overlap:64, csp:53},
-  {n:'High Noon Pineapple',overlap:58, csp:47},
-  {n:'White Claw Mango',   overlap:61, csp:44},
-  {n:'Truly Tropical',     overlap:49, csp:41},
+const GUAVA_APPEAL=71; // % of category consumers Guava appeals to (illustrative best-case)
+const COMPET=[ // real tropical competitors · appeal = % of consumers they appeal to · overlap = share of their drinkers Guava also wins
+  {n:'White Claw Mango',        short:'WC Mango',  appeal:54, overlap:66, vol:24},
+  {n:'High Noon Passion Fruit', short:'HN Passion',appeal:61, overlap:61, vol:21},
+  {n:'Truly Pineapple',         short:'Truly Pine',appeal:47, overlap:57, vol:16},
+  {n:'Nutrl Pineapple',         short:'Nutrl Pine',appeal:39, overlap:49, vol:11},
 ];
+const NETNEW_VOL=28; // % of Guava volume that is net-new to the category (vol fields + this = 100)
 
 /* ============================ component data model ============================ */
 const COMPS=[
@@ -307,18 +309,18 @@ const COMPS=[
   agree:'Part one · find the gap',
   question:'Where is the biggest open space in the -196 line, and does Guava fill it without cannibalizing the others?',
   oneLine:'The first job of the one-pager is to prove Guava is <b>additive, not redundant</b>: it should sit in territory the current line does not cover, so it pulls in new drinkers instead of splitting the ones -196 already has.',
-  map:'Illustrative: Guava averages <b>~11% palate overlap</b> with its four line-mates and opens <b>~18 pts of net-new reach</b>.',
+  map:'Illustrative: Guava averages <b>~13% palate overlap</b> with its four line-mates and opens <b>~24 pts of net-new reach</b>.',
   goal:{ic:'GOAL',t:'Minimize overlap with the rest of the line. Maximize new space covered.'},
   context:{
     title:'The numbers behind these views',
     sub:'Illustrative palate-overlap of each -196 flavor with Guava, plus the net-new category reach Guava is modeled to add. Lower overlap is better here.',
     cols:['-196 flavor','Palate overlap w/ Guava','Shared profile'],
     rows:[
-      ['Double Lemon',{t:'6%',acc:1},'tart citrus'],
-      ['Grapefruit',{t:'9%',acc:1},'tart citrus'],
-      ['Peach','14%','sweet stone-fruit'],
-      ['Kiwi','15%','sweet tropical'],
-      [{t:'Guava net-new reach',b:1},{t:'+18 pts',acc:1},'sweet-tropical gap'],
+      ['Double Lemon',{t:'7%',acc:1},'tart citrus'],
+      ['Grapefruit',{t:'11%',acc:1},'tart citrus'],
+      ['Peach','16%','sweet stone-fruit'],
+      ['Kiwi','18%','sweet tropical'],
+      [{t:'Guava net-new reach',b:1},{t:'+24 pts',acc:1},'sweet-tropical gap'],
     ],
     src:'Illustrative placeholder data for chart selection. Real Tastry overlap output to follow.'
   },
@@ -340,30 +342,31 @@ const COMPS=[
   agree:'Part two · take the volume',
   question:'How much of the competition does Guava overlap, and whose drinkers does it convert?',
   oneLine:'Once the gap is proven, the pitch turns aggressive: Guava should sit <b>directly on top of competitor drinkers</b>, especially tropical and fruit-forward seltzers, so it pulls volume off the shelf rather than only growing the category.',
-  map:'Illustrative: Guava overlaps <b>High Noon Cherry by 64%</b> and averages <b>~58% overlap</b> across the four nearest competitors.',
+  map:'Illustrative: Guava appeals to <b>71% of consumers</b> (more than every rival) and overlaps them by <b>~58% on average</b>, up to 66% for White Claw Mango.',
   goal:{ic:'GOAL',t:'Maximize overlap with competitors. Maximize the consumers Guava can convert.'},
   context:{
     title:'The numbers behind these views',
-    sub:'Illustrative share of each competitor\'s drinkers that Guava is modeled to also appeal to (its steal-share). Higher overlap is better here, the opposite of Component 01.',
-    cols:['Competitor','Guava overlap','Their CSP'],
+    sub:'Illustrative % of consumers each tropical rival appeals to, and the share of their drinkers Guava also wins (its steal-share). Higher overlap is better here, the opposite of Component 01.',
+    cols:['Competitor','% appealing','Guava steal-share'],
     rows:[
-      ['High Noon Cherry',{t:'64%',acc:1},'53%'],
-      ['White Claw Mango',{t:'61%',acc:1},'44%'],
-      ['High Noon Pineapple','58%','47%'],
-      ['Truly Tropical','49%','41%'],
-      [{t:'Average steal-share',b:1},{t:'58%',acc:1},'n/a'],
+      [{t:'-196 Guava',b:1},{t:'71%',acc:1},'reference'],
+      ['White Claw Mango','54%',{t:'66%',acc:1}],
+      ['High Noon Passion Fruit','61%',{t:'61%',acc:1}],
+      ['Truly Pineapple','47%','57%'],
+      ['Nutrl Pineapple','39%','49%'],
+      [{t:'Average steal-share',b:1},'n/a',{t:'58%',acc:1}],
     ],
     src:'Illustrative placeholder data for chart selection. Real Tastry overlap output to follow.'
   },
   options:[
-    {id:'A',title:'Steal-share Venn pair',cap:'FIG · GUAVA OVER HIGH NOON CHERRY',draw:st_A,
-     edu:'A big head-to-head Venn: Guava\'s circle <b>swallows most of High Noon Cherry\'s</b>, overlap shaded and labeled 64%. Mirrors Owen\'s "direct comparison" panel. Great as the hero of part two.'},
+    {id:'A',title:'Steal-share Venn pair',cap:'FIG · GUAVA OVER WHITE CLAW MANGO',draw:st_A,
+     edu:'A big head-to-head Venn: Guava\'s circle <b>swallows most of White Claw Mango\'s</b>, overlap shaded and labeled 66%. Mirrors Owen\'s "direct comparison" panel. Great as the hero of part two.'},
     {id:'B',title:'Steal-share bars',cap:'FIG · % OF EACH RIVAL CONVERTED',draw:st_B,
      edu:'One bar per competitor showing the <b>share of their drinkers Guava also appeals to</b>. Ranks the targets cleanly and fits four-plus rivals without clutter. The most scannable option.'},
     {id:'C',title:'Source-of-volume donut',cap:'FIG · WHERE GUAVA VOLUME COMES FROM',draw:st_C,
      edu:'Splits projected Guava volume into <b>stolen from each rival vs net-new to the category</b>. Answers the CFO question "is this just trading dollars?" by showing most volume is taken, not created.'},
-    {id:'D',title:'Scorecard overlap rows',cap:'FIG · CLOSEST COMPETITORS, OVERLAP %',draw:st_D,
-     edu:'The exact format from the Tastry Scorecard: a <b>two-circle glyph + CSP + overlap %</b> per competitor, stacked. Familiar to anyone who has seen a Scorecard, and packs a lot of rivals into a small space.'},
+    {id:'D',title:'Scorecard rows + source of volume (your pick)',cap:'FIG · GUAVA vs TROPICAL RIVALS, OVERLAP %',draw:st_D,
+     edu:'Your chosen primary chart, rebuilt: a <b>Guava reference at the top (71% appealing)</b>, then one Scorecard glyph per rival where circle size tracks % appealing and overlap tracks steal-share, and a <b>combined source-of-volume bar</b> (the Option C idea) folded in at the bottom so the whole section lives in one figure. Numbers match Option C.'},
   ],
   caveat:'Be ready for the cannibalization question. If Guava overlaps competitors heavily (good) but also overlaps the -196 line (bad), executives will ask which it is. The <b>source-of-volume view (Option C) pre-empts this</b> by explicitly separating stolen volume, net-new, and any internal trade. Worth pairing C with whichever hero Venn you choose.'
 },
@@ -391,8 +394,8 @@ const COMPS=[
   options:[
     {id:'A',title:'Segmented appeal donut',cap:'FIG · GUAVA APPEAL BY TIER',draw:ap_A,
      edu:'The WCI donut, restyled: three tiers from Appealing out to Exceptional, each with its <b>consumer count</b>. Familiar to anyone who has seen a WCI report and reads in one glance.'},
-    {id:'B',title:'Line reach, with vs without',cap:'FIG · TOTAL REACH +12 PTS',draw:ap_B,
-     edu:'Two stacked bars: the line\'s reach <b>without Guava vs with it</b>, the added slice in accent. The cleanest way to prove Guava grows the whole portfolio, not just itself.'},
+    {id:'B',title:'Three tiered bars: Guava + line w/o + line w/ (your pick)',cap:'FIG · APPEAL TIERS + REACH +12 PTS',draw:ap_B,
+     edu:'Your chosen view, rebuilt: <b>three bars</b>, Guava alone, the line without Guava, and the line with it, each <b>stacked into Appealing / Very Good / Exceptional</b>. Guava\'s tier numbers are called out as counts and % of consumers (like the donut), and the <b>+12 pt lift</b> between the line bars is bracketed.'},
     {id:'C',title:'Incremental reach waterfall',cap:'FIG · WHERE THE +12 PTS COMES FROM',draw:ap_C,
      edu:'A waterfall from the base line reach, <b>adding Guava\'s net-new and subtracting the small internal overlap</b> to land on the new total. Honest and detailed; best when someone wants the math.'},
     {id:'D',title:'Appeal ladder with percentile',cap:'FIG · TIERS + 92ND PERCENTILE',draw:ap_D,
@@ -413,16 +416,16 @@ const COMPS=[
     sub:'Illustrative likability-by-reach curve for Guava versus a niche line-mate, plus where each product lands on the niche->mass spectrum.',
     cols:['Product','Peak likability','Holds across','Reads as'],
     rows:[
-      [{t:'-196 Guava',b:1},{t:'92%',acc:1},'~27% of consumers','mass appeal'],
-      ['Double Lemon','99%','~7% of consumers','niche favorite'],
-      ['Peach','88%','~19% of consumers','broad'],
-      ['High Noon Cherry','84%','~24% of consumers','mass'],
+      [{t:'-196 Guava',b:1},{t:'92%',acc:1},'~28% of consumers','mass appeal'],
+      ['High Noon Passion Fruit','95%','~8% of consumers','niche favorite'],
+      ['White Claw Mango','86%','~24% of consumers','broad'],
+      ['Truly Pineapple','89%','~15% of consumers','middle'],
     ],
     src:'Illustrative placeholder data for chart selection. Modeled on the Niche-vs-Mass likability chart.'
   },
   options:[
-    {id:'A',title:'Niche/mass quadrant curves',cap:'FIG · LIKABILITY x PERCENT OF CONSUMERS',draw:nm_A,
-     edu:'Your reference chart, rebuilt: likability (y) against percent of consumers (x), with <b>niche / mass / undesirable zones</b>. Guava\'s curve stays high and wide (mass); a niche line-mate drops off fast. Faithful to the example, minus the wine dots.'},
+    {id:'A',title:'Niche/mass quadrant curves (your pick, cleaned up)',cap:'FIG · LIKABILITY x PERCENT OF CONSUMERS',draw:nm_A,
+     edu:'Your chosen chart, cleaned up: a clear frame, the <b>two diagonals</b> (top-left to bottom-right, plus top-right to centre) cutting three labelled zones, <b>Niche Favorites / Great Mass Appeal / Undesirable</b>. Guava (no dot) holds high and wide and its area above the undesirable line is shaded; the two tropical competitors replace the line-mate. Product names sit in a key below, off the chart.'},
     {id:'B',title:'Niche->mass positioning strip',cap:'FIG · WHERE EACH PRODUCT LANDS',draw:nm_B,
      edu:'A single axis from niche favorite to mass favorite with <b>every product placed on it</b>, Guava highlighted in the mass zone. Simpler than the curves and great for showing the whole line at once.'},
     {id:'C',title:'Cumulative appeal S-curve',cap:'FIG · TASTRY CATEGORY-SCORE CURVE',draw:nm_C,
@@ -447,7 +450,7 @@ const COMPS=[
     rows:[
       ['1','Guava fills the single largest gap in the -196 line.'],
       ['2','It overlaps competitors heavily, ~58% average steal-share.'],
-      ['3','It barely overlaps the existing line, ~11%, so it is additive.'],
+      ['3','It barely overlaps the existing line, ~13%, so it is additive.'],
       ['4','It reads as mass appeal, not a niche bet.'],
     ],
     src:'Illustrative placeholder copy for chart selection.'
@@ -457,8 +460,8 @@ const COMPS=[
      edu:'Three or four <b>numbered cards</b>, each a short headline plus one line of support. Skimmable, flexible, and the most common one-pager pattern. Easy to slot beside the charts.'},
     {id:'B',title:'Verdict banner',cap:'FIG · RECOMMENDATION + HERO METRIC',draw:in_B,
      edu:'A single dark <b>recommendation strip</b>: the call ("Greenlight -196 Guava"), the one hero number, and the action. Designed backward from the decision, the most executive-forward option.'},
-    {id:'C',title:'Hero stat strip',cap:'FIG · FOUR NUMBERS THAT MATTER',draw:in_C,
-     edu:'A row of <b>four big numbers</b> with tiny labels: gap size, steal-share, line overlap, percentile. No prose, pure proof. Works as a top-of-page band that sets up everything below.'},
+    {id:'C',title:'Hero stat strip (your pick)',cap:'FIG · FOUR NUMBERS THAT MATTER',draw:in_C,
+     edu:'Your chosen view, with the <b>most impactful numbers</b> chosen, including ones that do not headline elsewhere: 71% appeal, <b>1.5x the category average</b> (a fresh framing), +12 pts of added line reach, and 58% steal-share. No prose, pure proof, as a top-of-page band.'},
     {id:'D',title:'"What it means / what to do"',cap:'FIG · INSIGHT -> ACTION',draw:in_D,
      edu:'Two columns pairing each <b>insight with the action it implies</b>. Goes a step past takeaways into recommendation, which is what gets a meeting to a decision.'},
   ],
@@ -488,8 +491,8 @@ const COMPS=[
   options:[
     {id:'A',title:'Sensory / flavor profile bars',cap:'FIG · GUAVA vs CATEGORY RANGE',draw:sp_A,
      edu:'The Scorecard profile bars: each basic taste element (sweetness, tartness, etc.) as <b>Guava\'s dot against the category range</b>. Grounds an abstract pitch in what the drink tastes like.'},
-    {id:'B',title:'Speed-to-market strip',cap:'FIG · 18 MONTHS -> 2 MONTHS',draw:sp_B,
-     edu:'The recurring <b>18mo -> 2mo</b> motif: how long this read would take by traditional testing vs with Tastry. Sells the method, not just the product, useful for a first-time client.'},
+    {id:'B',title:'Speed + why-Tastry education (your pick)',cap:'FIG · WHY TASTRY vs THE STATUS QUO',draw:sp_B,
+     edu:'Your chosen view, expanded into a <b>small but hard-hitting education panel</b>: the 18mo -> 2mo (9x faster) strip on top, then a side-by-side of <b>the status-quo path (brew, panels, test-markets, wait) versus Tastry</b> (model before brewing, real palate data, predicts appeal and steal-share). Sells why the method, not just the product, made this call possible.'},
     {id:'C',title:'Affinity panel',cap:'FIG · WHAT GUAVA FANS LOVE',draw:sp_C,
      edu:'Owen\'s affinity idea: the <b>foods, drinks and occasions</b> the Guava drinker over-indexes on. Humanizes the target and helps marketing picture the buyer.'},
     {id:'D',title:'Headline CSP gauge',cap:'FIG · CONSUMER APPEAL 71 / 100',draw:sp_D,
@@ -504,26 +507,26 @@ const COMPS=[
 /* ============================ Renderers: 01 Whitespace ============================ */
 function ws_A(s){
   s.setAttribute('viewBox','0 0 440 270');
-  // existing line: overlapping cluster on left
-  const cl=[{cx:150,cy:120,r:62,col:LINE[0].col},{cx:188,cy:150,r:60,col:LINE[1].col},
-            {cx:210,cy:108,r:58,col:LINE[2].col},{cx:178,cy:178,r:52,col:LINE[3].col}];
-  cl.forEach(c=>vcirc(s,c.cx,c.cy,c.r,c.col,.18));
-  // guava: distinct, just clipping
-  vcirc(s,318,150,66,C.accent,.22);
-  // labels
-  T(s,150,120,'DBL LEMON',mono({'font-size':7.5,fill:LINE[0].col,'text-anchor':'middle'}));
-  T(s,214,96,'GRAPEFRUIT',mono({'font-size':7.5,fill:LINE[1].col,'text-anchor':'middle'}));
-  T(s,224,128,'PEACH',mono({'font-size':7.5,fill:LINE[2].col,'text-anchor':'middle'}));
-  T(s,168,196,'KIWI',mono({'font-size':7.5,fill:LINE[3].col,'text-anchor':'middle'}));
-  T(s,330,150,'GUAVA',mono({'font-size':11,fill:C.accent,'text-anchor':'middle','font-weight':500}));
-  // overlap callout
-  add(s,'line',{x1:262,y1:150,x2:240,y2:150,stroke:C.accent,'stroke-width':1});
-  add(s,'circle',{cx:262,cy:150,r:2.4,fill:C.accent});
-  T(s,250,236,'Overlap with line: ~11%',Object.assign(fr({'font-size':12.5,'font-style':'italic',fill:C.accent,'text-anchor':'middle'})));
-  T(s,318,236,'',{});
-  add(s,'rect',{x:300,y:62,width:'',height:''});
-  T(s,318,72,'+18 PTS NEW REACH',mono({'font-size':8,fill:C.accent,'text-anchor':'middle','letter-spacing':'.8'}));
-  T(s,220,258,'GUAVA OPENS SPACE THE LINE DOES NOT COVER',mono({'font-size':7.5,fill:C.muted2,'text-anchor':'middle'}));
+  // existing line: spread out but still overlapping one another
+  const cl=[{cx:116,cy:118,r:50,col:LINE[0].col},{cx:168,cy:162,r:53,col:LINE[1].col},
+            {cx:216,cy:110,r:53,col:LINE[2].col},{cx:206,cy:180,r:48,col:LINE[3].col}];
+  cl.forEach(c=>vcirc(s,c.cx,c.cy,c.r,c.col,.17));
+  // guava: distinct, but clips into the two nearest flavors (peach + kiwi)
+  vcirc(s,302,146,60,C.accent,.2);
+  // labels (kept off the dense centre)
+  T(s,96,104,'DBL LEMON',mono({'font-size':7.5,fill:LINE[0].col,'text-anchor':'middle'}));
+  T(s,150,176,'GRAPEFRUIT',mono({'font-size':7.5,fill:LINE[1].col,'text-anchor':'middle'}));
+  T(s,232,94,'PEACH',mono({'font-size':7.5,fill:LINE[2].col,'text-anchor':'middle'}));
+  T(s,196,200,'KIWI',mono({'font-size':7.5,fill:LINE[3].col,'text-anchor':'middle'}));
+  T(s,320,150,'GUAVA',mono({'font-size':12,fill:C.accent,'text-anchor':'middle','font-weight':500}));
+  // overlap callout pointing into the Guava/Peach+Kiwi lens
+  add(s,'circle',{cx:250,cy:140,r:2.6,fill:C.accent});
+  add(s,'line',{x1:250,y1:140,x2:250,y2:228,stroke:C.accent,'stroke-width':1,'stroke-dasharray':'3 2'});
+  T(s,250,244,'Overlap with line: ~13%',fr({'font-size':12.5,'font-style':'italic',fill:C.accent,'text-anchor':'middle'}));
+  // new-reach callout in Guava's open right side
+  T(s,344,86,'+24 PTS',mono({'font-size':12,fill:C.accent,'text-anchor':'middle','font-weight':500}));
+  T(s,344,98,'NEW REACH',mono({'font-size':8,fill:C.accent,'text-anchor':'middle','letter-spacing':'.8'}));
+  T(s,220,260,'GUAVA OPENS SPACE THE LINE DOES NOT COVER, CLIPPING ONLY PEACH & KIWI',mono({'font-size':7.5,fill:C.muted2,'text-anchor':'middle'}));
 }
 function ws_B(s){
   s.setAttribute('viewBox','0 0 440 270');
@@ -584,20 +587,18 @@ function ws_D(s){
 /* ============================ Renderers: 02 Steal-share ============================ */
 function st_A(s){
   s.setAttribute('viewBox','0 0 440 260');
-  // High Noon Cherry circle (right, smaller-ish), Guava (left, large) heavily overlapping
-  vcirc(s,250,135,92,C.muted,.16);
-  vcirc(s,196,135,104,C.accent,.2);
-  // overlap label
-  T(s,150,135,'GUAVA',mono({'font-size':12,fill:C.accent,'text-anchor':'middle','font-weight':500}));
-  T(s,150,152,'CSP 71',mono({'font-size':8,fill:C.accent,'text-anchor':'middle'}));
-  T(s,300,135,'HIGH NOON',mono({'font-size':9,fill:C.muted,'text-anchor':'middle'}));
-  T(s,300,148,'CHERRY',mono({'font-size':9,fill:C.muted,'text-anchor':'middle'}));
-  T(s,300,162,'CSP 53',mono({'font-size':8,fill:C.muted,'text-anchor':'middle'}));
-  // overlap region marker
-  add(s,'circle',{cx:236,cy:135,r:2.6,fill:C.accent});
-  add(s,'line',{x1:236,y1:135,x2:236,y2:60,stroke:C.accent,'stroke-width':1,'stroke-dasharray':'3 2'});
-  T(s,236,50,'64% OVERLAP',mono({'font-size':10,fill:C.accent,'text-anchor':'middle','font-weight':500}));
-  T(s,220,244,'GUAVA CAPTURES 64% OF HIGH NOON CHERRY DRINKERS',mono({'font-size':8,fill:C.muted2,'text-anchor':'middle'}));
+  // White Claw Mango (right, smaller = lower appeal), Guava (left, larger) heavily overlapping
+  vcirc(s,252,138,92,C.muted,.16);
+  vcirc(s,196,138,104,C.accent,.2);
+  T(s,150,134,'GUAVA',mono({'font-size':12,fill:C.accent,'text-anchor':'middle','font-weight':500}));
+  T(s,150,150,'71% APPEAL',mono({'font-size':8,fill:C.accent,'text-anchor':'middle'}));
+  T(s,306,132,'WHITE CLAW',mono({'font-size':9,fill:C.muted,'text-anchor':'middle'}));
+  T(s,306,145,'MANGO',mono({'font-size':9,fill:C.muted,'text-anchor':'middle'}));
+  T(s,306,159,'54% APPEAL',mono({'font-size':8,fill:C.muted,'text-anchor':'middle'}));
+  add(s,'circle',{cx:240,cy:138,r:2.6,fill:C.accent});
+  add(s,'line',{x1:240,y1:138,x2:240,y2:62,stroke:C.accent,'stroke-width':1,'stroke-dasharray':'3 2'});
+  T(s,240,52,'66% OVERLAP',mono({'font-size':10,fill:C.accent,'text-anchor':'middle','font-weight':500}));
+  T(s,220,246,'GUAVA CAPTURES 66% OF WHITE CLAW MANGO DRINKERS',mono({'font-size':8,fill:C.muted2,'text-anchor':'middle'}));
 }
 function st_B(s){
   s.setAttribute('viewBox','0 0 440 250');
@@ -605,9 +606,9 @@ function st_B(s){
   [0,20,40,60,80].forEach(v=>{add(s,'line',{x1:X(v),y1:28,x2:X(v),y2:198,stroke:C.ink,opacity:.06});
     T(s,X(v),214,v+'%',mono({'text-anchor':'middle'}));});
   const sorted=COMPET.slice().sort((a,b)=>b.overlap-a.overlap);
-  sorted.forEach((c,i)=>{const y=46+i*38;const acc=c.n==='High Noon Cherry';
+  sorted.forEach((c,i)=>{const y=46+i*38;const acc=i===0;
     add(s,'rect',{x:x0,y:y-12,width:X(c.overlap)-x0,height:24,fill:acc?C.accent:C.muted,opacity:acc?1:.45,rx:2});
-    T(s,134,y+4,c.n,{'font-family':'Inter','font-size':11,fill:C.ink,'text-anchor':'end'});
+    T(s,134,y+4,c.short,{'font-family':'Inter','font-size':11,fill:C.ink,'text-anchor':'end'});
     T(s,X(c.overlap)+7,y+4,c.overlap+'%',mono({'font-size':10,fill:acc?C.accent:C.muted}));});
   add(s,'line',{x1:X(58),y1:28,x2:X(58),y2:198,stroke:C.accent,'stroke-dasharray':'4 3','stroke-opacity':.7});
   T(s,X(58),24,'AVG 58%',mono({'font-size':8,fill:C.accent,'text-anchor':'middle'}));
@@ -616,15 +617,16 @@ function st_B(s){
 function st_C(s){
   s.setAttribute('viewBox','0 0 440 250');
   const cx=140,cy=128,r=84,rin=46;
-  const segs=[{n:'High Noon Cherry',v:26,col:C.accent},{n:'White Claw Mango',v:21,col:C.accent2},
-    {n:'High Noon Pineapple',v:18,col:C.accentB},{n:'Truly Tropical',v:13,col:C.tint},{n:'Net-new to category',v:22,col:C.green}];
+  const cols=[C.accent,C.accent2,C.accentB,C.tint];
+  const segs=COMPET.map((c,i)=>({n:c.short,v:c.vol,col:cols[i]}));
+  segs.push({n:'Net-new',v:NETNEW_VOL,col:C.green});
   let a=0;segs.forEach(g=>{const a1=a+g.v/100*360;
     const[x0,y0]=pol(cx,cy,r,a),[x1,y1]=pol(cx,cy,r,a1);const[xi0,yi0]=pol(cx,cy,rin,a1),[xi1,yi1]=pol(cx,cy,rin,a);
     const large=(g.v/100*360)>180?1:0;
     add(s,'path',{d:`M${x0} ${y0} A${r} ${r} 0 ${large} 1 ${x1} ${y1} L${xi0} ${yi0} A${rin} ${rin} 0 ${large} 0 ${xi1} ${yi1} Z`,
       fill:g.col,'fill-opacity':g.n.startsWith('Net')?.5:.82,stroke:C.surface,'stroke-width':1.5});
     a=a1;});
-  T(s,cx,cy-4,'78%',Object.assign(fr({'font-size':22,fill:C.accent,'text-anchor':'middle'})));
+  T(s,cx,cy-4,'72%',Object.assign(fr({'font-size':22,fill:C.accent,'text-anchor':'middle'})));
   T(s,cx,cy+12,'STOLEN',mono({'font-size':7.5,fill:C.muted,'text-anchor':'middle'}));
   // legend
   const lx=252;segs.forEach((g,i)=>{const y=52+i*30;
@@ -634,19 +636,34 @@ function st_C(s){
   T(s,cx,cy+r+24,'PROJECTED GUAVA VOLUME BY SOURCE',mono({'font-size':7.5,fill:C.muted2,'text-anchor':'middle'}));
 }
 function st_D(s){
-  s.setAttribute('viewBox','0 0 440 250');
-  const rows=[{n:'High Noon Cherry',csp:53,ov:64},{n:'White Claw Mango',csp:44,ov:61},
-    {n:'High Noon Pineapple',csp:47,ov:58},{n:'Truly Tropical',csp:41,ov:49}];
-  rows.forEach((r,i)=>{const y=34+i*54;
-    // two-circle glyph
-    const gx=40;vcirc(s,gx,y,17,C.accent,.32);vcirc(s,gx+18,y,15,C.muted,.32);
-    T(s,82,y-4,r.n,{'font-family':'Inter','font-size':12.5,fill:C.ink,'font-weight':500});
-    T(s,82,y+13,'CSP '+r.csp,mono({'font-size':9,fill:C.muted}));
-    // overlap pill
-    add(s,'rect',{x:330,y:y-13,width:90,height:26,rx:13,fill:C.accent,'fill-opacity':.1,stroke:C.accent,'stroke-opacity':.4});
-    T(s,375,y+4,r.ov+'% overlap',mono({'font-size':10,fill:C.accent,'text-anchor':'middle','font-weight':500}));
-    if(i<rows.length-1)add(s,'line',{x1:24,y1:y+27,x2:420,y2:y+27,stroke:C.line});});
-  T(s,24,246,'SCORECARD FORMAT · GREEN = GUAVA, GREY = COMPETITOR',mono({'font-size':7.5,fill:C.muted2}));
+  s.setAttribute('viewBox','0 0 440 332');
+  // --- top reference band: Guava's own appeal, so rival numbers have an anchor ---
+  add(s,'rect',{x:18,y:14,width:404,height:50,rx:10,fill:C.accent,'fill-opacity':.07,stroke:C.accent,'stroke-opacity':.25});
+  vcirc(s,52,39,20,C.accent,.5);
+  T(s,86,34,'-196 GUAVA · YOUR PRODUCT',mono({'font-size':9,fill:C.accent,'letter-spacing':'.6'}));
+  T(s,86,52,'Appeals to 71% of category consumers',{'font-family':'Inter','font-size':12.5,fill:C.ink,'font-weight':500});
+  T(s,406,46,'71%',Object.assign(fr({'font-size':26,fill:C.accent,'text-anchor':'end'})));
+  // --- rows: circle size tracks % appealing, overlap distance tracks steal-share ---
+  const R=a=>15*Math.sqrt(a/71); // area-proportional radius, Guava(71)->15
+  const rG=R(71);
+  COMPET.forEach((c,i)=>{const y=92+i*40;const gx=44;
+    const rC=R(c.appeal);
+    const d=(rG+rC)-(c.overlap/100)*2*Math.min(rG,rC); // closer centres = more overlap
+    vcirc(s,gx,y,rG,C.accent,.42);          // Guava drinkers (green/accent)
+    vcirc(s,gx+d,y,rC,C.muted,.4);          // competitor drinkers (grey), sized to their appeal
+    T(s,96,y-3,c.n,{'font-family':'Inter','font-size':12,fill:C.ink,'font-weight':500});
+    T(s,96,y+13,c.appeal+'% appealing',mono({'font-size':9,fill:C.muted}));
+    add(s,'rect',{x:332,y:y-13,width:92,height:26,rx:13,fill:C.accent,'fill-opacity':.1,stroke:C.accent,'stroke-opacity':.4});
+    T(s,378,y+4,c.overlap+'% steal',mono({'font-size':10,fill:C.accent,'text-anchor':'middle','font-weight':500}));
+    add(s,'line',{x1:18,y1:y+20,x2:422,y2:y+20,stroke:C.line});});
+  T(s,18,256,'WINE = GUAVA DRINKERS · GREY = RIVAL (CIRCLE SIZE = % APPEALING)',mono({'font-size':7.5,fill:C.muted2}));
+  // --- integrated source-of-volume bar (the Option C idea, numbers matched) ---
+  T(s,18,282,'COMBINED SOURCE OF GUAVA VOLUME',mono({'font-size':8.5,fill:C.accent,'letter-spacing':'.5'}));
+  const bx=18,bw=404,by=290,bh=22;const cols=[C.accent,C.accent2,C.accentB,C.tint];
+  let x=bx;const segs=COMPET.map((c,i)=>({n:c.short,v:c.vol,col:cols[i]}));segs.push({n:'Net-new',v:NETNEW_VOL,col:C.green});
+  segs.forEach(g=>{const w=g.v/100*bw;add(s,'rect',{x,y:by,width:w,height:bh,fill:g.col,'fill-opacity':g.n==='Net-new'?.5:.85});
+    if(w>26)T(s,x+w/2,by+15,g.v+'%',mono({'font-size':8.5,'text-anchor':'middle',fill:g.n==='Net-new'?C.ink:C.paper}));x+=w;});
+  T(s,bx,by+bh+14,'72% taken from these four rivals · 28% net-new to the category',mono({'font-size':8,fill:C.muted}));
 }
 
 /* ============================ Renderers: 03 Segmented appeal ============================ */
@@ -666,24 +683,31 @@ function ap_A(s){
   T(s,cx,cy+r+22,'GUAVA APPEAL BY TIER (ILLUSTRATIVE)',mono({'font-size':7.5,fill:C.muted2,'text-anchor':'middle'}));
 }
 function ap_B(s){
-  s.setAttribute('viewBox','0 0 440 250');
-  const y0=40,y1=190,x={a:120,b:280},bw=86,vmax=80;
-  const Y=v=>y1-(v/vmax)*(y1-y0);
-  [0,20,40,60,80].forEach(v=>{add(s,'line',{x1:70,y1:Y(v),x2:390,y2:Y(v),stroke:C.ink,opacity:.06});
+  s.setAttribute('viewBox','0 0 440 270');
+  const y0=64,y1=212,vmax=80;const Y=v=>y1-(v/vmax)*(y1-y0);
+  // Guava tier key (counts + % of consumers) up top, doubles as the colour legend
+  const leg=[['Exceptional','3.1M','1.2%',C.accent],['Very Good','9.4M','4%',C.accentB],['Appealing','47M','18%',C.tint]];
+  T(s,70,18,'GUAVA BY TIER',mono({'font-size':8,fill:C.muted2}));
+  leg.forEach((g,i)=>{const y=30+i*15;add(s,'rect',{x:70,y:y-9,width:10,height:10,rx:2,fill:g[3],'fill-opacity':i===2?.55:.9});
+    T(s,86,y,g[0],{'font-family':'Inter','font-size':10,fill:C.ink,'font-weight':500});
+    T(s,168,y,g[1]+' consumers · '+g[2]+' of category',mono({'font-size':8.5,fill:C.muted}));});
+  // gridlines
+  [0,20,40,60,80].forEach(v=>{add(s,'line',{x1:70,y1:Y(v),x2:412,y2:Y(v),stroke:C.ink,opacity:.06});
     T(s,62,Y(v)+3,v+'%',mono({'text-anchor':'end'}));});
-  // without
-  add(s,'rect',{x:x.a,y:Y(61),width:bw,height:y1-Y(61),fill:C.muted,opacity:.4});
-  T(s,x.a+bw/2,Y(61)-8,'61%',Object.assign(fr({'font-size':15,fill:C.muted,'text-anchor':'middle'})));
-  T(s,x.a+bw/2,y1+16,'WITHOUT GUAVA',mono({'font-size':8,fill:C.muted,'text-anchor':'middle'}));
-  // with: base + accent increment
-  add(s,'rect',{x:x.b,y:Y(61),width:bw,height:y1-Y(61),fill:C.muted,opacity:.4});
-  add(s,'rect',{x:x.b,y:Y(73),width:bw,height:Y(61)-Y(73),fill:C.accent});
-  T(s,x.b+bw/2,Y(73)-8,'73%',Object.assign(fr({'font-size':15,fill:C.accent,'text-anchor':'middle'})));
-  T(s,x.b+bw/2,y1+16,'WITH GUAVA',mono({'font-size':8,fill:C.accent,'text-anchor':'middle'}));
-  // delta bracket
-  add(s,'line',{x1:x.b+bw+8,y1:Y(73),x2:x.b+bw+8,y2:Y(61),stroke:C.accent,'stroke-width':1});
-  T(s,x.b+bw+13,Y(67)+3,'+12 PTS',mono({'font-size':9,fill:C.accent}));
-  T(s,70,232,'TOTAL -196 CATEGORY REACH, LINE WITH vs WITHOUT GUAVA',mono({'font-size':7.5,fill:C.muted2}));
+  const COL=[C.tint,C.accentB,C.accent]; // Appealing, Very Good, Exceptional (bottom->top)
+  const bars=[{lab:'GUAVA ALONE',x:110,seg:[18,4,1.2],acc:1},
+    {lab:'LINE WITHOUT',x:210,seg:[44,12,5]},{lab:'LINE WITH GUAVA',x:310,seg:[53,14,6]}];
+  const bw=64;
+  bars.forEach(b=>{let cum=0;
+    b.seg.forEach((v,ti)=>{const yTop=Y(cum+v);add(s,'rect',{x:b.x,y:yTop,width:bw,height:Y(cum)-yTop,fill:COL[ti],'fill-opacity':ti===0?.55:.92});cum+=v;});
+    const tot=b.seg.reduce((a,c)=>a+c,0);
+    T(s,b.x+bw/2,Y(tot)-8,(tot<30?tot.toFixed(1):tot)+'%',Object.assign(fr({'font-size':14,fill:b.acc?C.accent:C.ink,'text-anchor':'middle'})));
+    T(s,b.x+bw/2,y1+15,b.lab,mono({'font-size':7.5,fill:b.acc?C.accent:C.muted,'text-anchor':'middle'}));});
+  // increase between line-without and line-with
+  add(s,'line',{x1:bars[1].x+bw/2,y1:Y(61),x2:bars[2].x+bw/2,y2:Y(61),stroke:C.accent,'stroke-dasharray':'3 2','stroke-opacity':.45});
+  add(s,'line',{x1:bars[2].x+bw+7,y1:Y(73),x2:bars[2].x+bw+7,y2:Y(61),stroke:C.accent,'stroke-width':1});
+  T(s,bars[2].x+bw+11,Y(67)+3,'+12 PTS',mono({'font-size':9,fill:C.accent}));
+  T(s,70,250,'GUAVA ALONE · LINE WITHOUT · LINE WITH · EACH STACKED BY APPEAL TIER',mono({'font-size':7.5,fill:C.muted2}));
 }
 function ap_C(s){
   s.setAttribute('viewBox','0 0 440 250');
@@ -724,33 +748,39 @@ function ap_D(s){
 
 /* ============================ Renderers: 04 Niche vs Mass ============================ */
 function nm_A(s){
-  s.setAttribute('viewBox','0 0 440 270');
-  const x0=58,x1=410,y0=28,y1=205;
+  s.setAttribute('viewBox','0 0 440 292');
+  const x0=58,x1=406,y0=30,y1=205;
   // y: likability 70-100, x: 0-30%
   const X=v=>x0+(v/30)*(x1-x0), Y=v=>y1-((v-70)/30)*(y1-y0);
-  add(s,'rect',{x:x0,y:y0,width:x1-x0,height:y1-y0,fill:C.paper2,opacity:.5});
-  // diagonal zone dividers
-  add(s,'line',{x1:x0,y1:y0,x2:x1,y2:y1,stroke:C.ink,'stroke-opacity':.12});
-  add(s,'line',{x1:x1,y1:y0,x2:x0,y2:y1,stroke:C.ink,'stroke-opacity':.12});
-  T(s,150,72,'NICHE',Object.assign(fr({'font-size':13,'font-style':'italic',fill:C.muted2,'text-anchor':'middle'})));
-  T(s,150,88,'FAVORITES',mono({'font-size':7.5,fill:C.muted2,'text-anchor':'middle'}));
-  T(s,332,118,'GREAT MASS',Object.assign(fr({'font-size':13,'font-style':'italic',fill:C.muted2,'text-anchor':'middle'})));
-  T(s,332,134,'APPEAL',mono({'font-size':7.5,fill:C.muted2,'text-anchor':'middle'}));
-  T(s,150,180,'UNDESIRABLE',mono({'font-size':7.5,fill:C.muted2,'text-anchor':'middle'}));
+  const cx=(x0+x1)/2, cy=(y0+y1)/2;
+  // clean frame (no heavy background)
+  add(s,'rect',{x:x0,y:y0,width:x1-x0,height:y1-y0,fill:C.surface,stroke:C.ink,'stroke-opacity':.14});
+  // diagonal A: top-left -> bottom-right (full).  diagonal B: top-right -> meets A at centre (stops there).
+  add(s,'line',{x1:x0,y1:y0,x2:x1,y2:y1,stroke:C.ink,'stroke-opacity':.18});
+  add(s,'line',{x1:x1,y1:y0,x2:cx,y2:cy,stroke:C.ink,'stroke-opacity':.18});
+  // three labelled zones
+  T(s,196,58,'NICHE',fr({'font-size':13,'font-style':'italic',fill:C.muted2,'text-anchor':'middle'}));
+  T(s,196,74,'FAVORITES',mono({'font-size':7.5,fill:C.muted2,'text-anchor':'middle'}));
+  T(s,336,158,'GREAT MASS',fr({'font-size':13,'font-style':'italic',fill:C.muted2,'text-anchor':'middle'}));
+  T(s,336,174,'APPEAL',mono({'font-size':7.5,fill:C.muted2,'text-anchor':'middle'}));
+  T(s,134,184,'UNDESIRABLE',mono({'font-size':7.5,fill:C.muted2,'text-anchor':'middle'}));
+  // shade Guava's area: under its curve and above the undesirable diagonal (A)
+  add(s,'path',{d:`M${X(9)} ${Y(91)} L${X(10)} ${Y(91)} L${X(15)} ${Y(90)} L${X(20)} ${Y(88)} L${X(25)} ${Y(85)} L${X(28)} ${Y(82)} L${X(28)} ${Y(72)} Z`,fill:C.accent,'fill-opacity':.1});
   // axes ticks
   [70,80,90,100].forEach(v=>T(s,x0-8,Y(v)+3,v+'%',mono({'text-anchor':'end'})));
-  [0,10,20,30].forEach(v=>T(s,X(v),y1+16,v+'%',mono({'text-anchor':'middle'})));
-  // niche curve (Double Lemon) - drops fast
-  let nd='';[[1,99],[3,99],[5,96],[7,88],[10,80],[14,74],[18,71],[22,70.5]].forEach((p,i)=>{nd+=(i?'L':'M')+X(p[0])+' '+Y(p[1])+' ';});
-  add(s,'path',{d:nd,fill:'none',stroke:C.muted,'stroke-width':2,'stroke-opacity':.55});
-  T(s,X(15),Y(76),'Double Lemon',fr({'font-size':11,fill:C.muted}));
-  // guava curve - stays high & wide
-  let gd='';[[1,92],[5,92],[10,91],[15,90],[20,89],[24,87],[27,84],[29,80]].forEach((p,i)=>{gd+=(i?'L':'M')+X(p[0])+' '+Y(p[1])+' ';});
-  add(s,'path',{d:gd,fill:'none',stroke:C.accent,'stroke-width':2.4});
-  add(s,'circle',{cx:X(24),cy:Y(87),r:3.4,fill:C.accent});
-  T(s,X(24)+8,Y(87)-2,'-196 Guava',Object.assign(fr({'font-size':12.5,fill:C.accent})));
-  T(s,12,(y0+y1)/2,'LIKABILITY',Object.assign(mono({'font-size':8,fill:C.muted,'text-anchor':'middle'}),{transform:`rotate(-90 12 ${(y0+y1)/2})`}));
-  T(s,(x0+x1)/2,y1+30,'PERCENT OF CONSUMERS',mono({'font-size':8,fill:C.muted,'text-anchor':'middle'}));
+  [0,10,20,30].forEach(v=>T(s,X(v),y1+15,v+'%',mono({'text-anchor':'middle'})));
+  // curves (no on-chart labels, no end dots)
+  function curve(pts,col,w){let d='';pts.forEach((p,i)=>d+=(i?'L':'M')+X(p[0])+' '+Y(p[1])+' ');add(s,'path',{d,fill:'none',stroke:col,'stroke-width':w});}
+  curve([[1,95],[4,94],[7,89],[11,82],[16,76],[20,72],[23,70.5]],C.green,1.8);   // niche competitor
+  curve([[1,86],[5,85],[10,84],[15,82],[20,79],[24,75],[27,71]],C.muted,1.8);    // broad competitor
+  curve([[1,92],[5,92],[10,91],[15,90],[20,88],[25,85],[28,82]],C.accent,2.4);   // Guava (no dot)
+  // axis titles
+  T(s,12,cy,'LIKABILITY',Object.assign(mono({'font-size':8,fill:C.muted,'text-anchor':'middle'}),{transform:`rotate(-90 12 ${cy})`}));
+  T(s,cx,y1+30,'PERCENT OF CONSUMERS',mono({'font-size':8,fill:C.muted,'text-anchor':'middle'}));
+  // colour key (names live here, not on the chart)
+  const leg=[['-196 Guava',C.accent],['White Claw Mango',C.muted],['HN Passion Fruit',C.green]];
+  let lx=58;leg.forEach(g=>{add(s,'line',{x1:lx,y1:262,x2:lx+16,y2:262,stroke:g[1],'stroke-width':3});
+    T(s,lx+22,265,g[0],{'font-family':'Inter','font-size':10,fill:C.ink});lx+=g[0].length*6.2+40;});
 }
 function nm_B(s){
   s.setAttribute('viewBox','0 0 440 220');
@@ -759,7 +789,7 @@ function nm_B(s){
   // zone captions sit above the ends so they never collide with product labels
   T(s,x0,y-44,'NICHE FAVORITE',mono({'font-size':8,fill:C.muted2}));
   T(s,x1,y-44,'MASS FAVORITE',mono({'font-size':8,fill:C.accent,'text-anchor':'end'}));
-  const pts=[{n:'Double Lemon',v:.1,up:1},{n:'Grapefruit',v:.28,up:0},{n:'Kiwi',v:.45,up:1},{n:'Peach',v:.61,up:0},{n:'High Noon Cherry',v:.75,up:1},{n:'-196 Guava',v:.9,up:0,acc:1}];
+  const pts=[{n:'HN Passion Fruit',v:.1,up:1},{n:'Grapefruit',v:.28,up:0},{n:'Kiwi',v:.45,up:1},{n:'Peach',v:.61,up:0},{n:'WC Mango',v:.75,up:1},{n:'-196 Guava',v:.9,up:0,acc:1}];
   const X=v=>x0+v*(x1-x0);
   pts.forEach(p=>{const up=p.up;
     add(s,'circle',{cx:X(p.v),cy:y,r:p.acc?8:5.5,fill:p.acc?C.accent:C.muted,'fill-opacity':p.acc?1:.5});
@@ -810,7 +840,7 @@ function nm_D(s){
 /* ============================ Renderers: 05 Insights ============================ */
 function in_A(s){
   s.setAttribute('viewBox','0 0 440 250');
-  const cards=[{n:'1',h:'Fills the gap',t:'Lowest overlap with the line, ~11%.'},
+  const cards=[{n:'1',h:'Fills the gap',t:'Lowest overlap with the line, ~13%.'},
     {n:'2',h:'Steals volume',t:'~58% avg overlap with rivals.'},
     {n:'3',h:'Broad appeal',t:'Holds 89% likability to 27% reach.'}];
   cards.forEach((c,i)=>{const x=18+i*138;
@@ -836,12 +866,13 @@ function in_B(s){
 }
 function in_C(s){
   s.setAttribute('viewBox','0 0 440 230');
-  const stats=[{v:'#1',l:'BIGGEST GAP IN LINE'},{v:'58%',l:'AVG STEAL-SHARE'},{v:'11%',l:'OVERLAP W/ LINE'},{v:'92nd',l:'PERCENTILE'}];
+  const stats=[{v:'71%',l:'CONSUMERS IT APPEALS TO'},{v:'1.5x',l:'THE CATEGORY-AVG APPEAL'},{v:'+12 pts',l:'ADDED TO LINE REACH'},{v:'58%',l:'AVG COMPETITOR STEAL'}];
   stats.forEach((st,i)=>{const x=18+i*102;
     add(s,'rect',{x,y:60,width:96,height:108,rx:8,fill:C.surface,stroke:C.line});
-    T(s,x+48,116,st.v,Object.assign(fr({'font-size':30,fill:C.accent,'text-anchor':'middle'})));
-    wrapText(s,x+48,142,st.l,84,mono({'font-size':8,fill:C.muted,'text-anchor':'middle'}),11);});
-  T(s,18,200,'HERO STAT STRIP · FOUR NUMBERS, NO PROSE',mono({'font-size':7.5,fill:C.muted2}));
+    const fs=st.v.length<=3?30:(st.v.length<=5?24:19);
+    T(s,x+48,114,st.v,Object.assign(fr({'font-size':fs,fill:C.accent,'text-anchor':'middle'})));
+    wrapText(s,x+48,140,st.l,86,mono({'font-size':8,fill:C.muted,'text-anchor':'middle'}),11);});
+  T(s,18,200,'HERO STAT STRIP · THE FOUR HARDEST-HITTING NUMBERS',mono({'font-size':7.5,fill:C.muted2}));
 }
 function in_D(s){
   s.setAttribute('viewBox','0 0 440 250');
@@ -875,18 +906,30 @@ function sp_A(s){
   add(s,'rect',{x:210,y:224,width:14,height:8,rx:4,fill:C.tint});T(s,230,231,'CATEGORY RANGE',mono({'font-size':8,fill:C.muted}));
 }
 function sp_B(s){
-  s.setAttribute('viewBox','0 0 440 210');
-  const y=100;
-  add(s,'rect',{x:40,y:y-26,width:150,height:52,rx:10,fill:C.ink,'fill-opacity':.06,stroke:C.line});
-  T(s,115,y-2,'18',Object.assign(fr({'font-size':26,fill:C.muted,'text-anchor':'middle'})));
-  T(s,115,y+16,'MONTHS · TRADITIONAL',mono({'font-size':7.5,fill:C.muted,'text-anchor':'middle'}));
-  // arrow
-  add(s,'line',{x1:198,y1:y,x2:248,y2:y,stroke:C.accent,'stroke-width':2});
-  add(s,'path',{d:`M248 ${y} l-8 -5 v10 z`,fill:C.accent});
-  add(s,'rect',{x:256,y:y-30,width:150,height:60,rx:10,fill:C.accent,'fill-opacity':.1,stroke:C.accent,'stroke-opacity':.4});
-  T(s,331,y-2,'2',Object.assign(fr({'font-size':30,fill:C.accent,'text-anchor':'middle'})));
-  T(s,331,y+18,'MONTHS · WITH TASTRY',mono({'font-size':7.5,fill:C.accent,'text-anchor':'middle'}));
-  T(s,220,180,'TIME TO A VALIDATED GO/NO-GO READ',mono({'font-size':7.5,fill:C.muted2,'text-anchor':'middle'}));
+  s.setAttribute('viewBox','0 0 440 296');
+  // --- speed strip ---
+  const y=46;
+  add(s,'rect',{x:30,y:y-22,width:130,height:44,rx:9,fill:C.ink,'fill-opacity':.06,stroke:C.line});
+  T(s,95,y+2,'18',fr({'font-size':22,fill:C.muted,'text-anchor':'middle'}));
+  T(s,95,y+16,'MONTHS · TRADITIONAL',mono({'font-size':7,fill:C.muted,'text-anchor':'middle'}));
+  add(s,'line',{x1:168,y1:y,x2:206,y2:y,stroke:C.accent,'stroke-width':2});
+  add(s,'path',{d:`M206 ${y} l-8 -5 v10 z`,fill:C.accent});
+  add(s,'rect',{x:214,y:y-24,width:130,height:48,rx:9,fill:C.accent,'fill-opacity':.1,stroke:C.accent,'stroke-opacity':.4});
+  T(s,279,y+2,'2',fr({'font-size':26,fill:C.accent,'text-anchor':'middle'}));
+  T(s,279,y+18,'MONTHS · WITH TASTRY',mono({'font-size':7,fill:C.accent,'text-anchor':'middle'}));
+  T(s,382,y-4,'9x',fr({'font-size':18,fill:C.accent,'text-anchor':'middle'}));
+  T(s,382,y+10,'FASTER',mono({'font-size':7,fill:C.muted,'text-anchor':'middle'}));
+  // --- status quo vs Tastry education ---
+  const cy0=92;
+  add(s,'rect',{x:18,y:cy0,width:198,height:150,rx:10,fill:C.surface,stroke:C.line});
+  T(s,32,cy0+22,'THE STATUS QUO',mono({'font-size':8.5,fill:C.muted}));
+  ['Brew dozens of samples','Panels and focus groups','Test-market a few cities','Wait 12-18 months to learn'].forEach((t,i)=>{const yy=cy0+46+i*25;
+    add(s,'circle',{cx:34,cy:yy-3,r:2,fill:C.muted2});T(s,44,yy,t,{'font-family':'Inter','font-size':10.5,fill:C.ink2});});
+  add(s,'rect',{x:224,y:cy0,width:198,height:150,rx:10,fill:C.accent,'fill-opacity':.05,stroke:C.accent,'stroke-opacity':.3});
+  T(s,238,cy0+22,'WITH TASTRY',mono({'font-size':8.5,fill:C.accent}));
+  ['Model flavors before brewing','Scored on real palate data','Predicts appeal and steal','Validated read in ~2 months'].forEach((t,i)=>{const yy=cy0+46+i*25;
+    add(s,'circle',{cx:240,cy:yy-3,r:2,fill:C.accent});T(s,250,yy,t,{'font-family':'Inter','font-size':10.5,fill:C.ink});});
+  T(s,220,272,'TASTRY MADE THIS CALL IN WEEKS, NOT YEARS, BEFORE A SINGLE CAN WAS BREWED',mono({'font-size':7.5,fill:C.muted2,'text-anchor':'middle'}));
 }
 function sp_C(s){
   s.setAttribute('viewBox','0 0 440 250');
@@ -923,7 +966,7 @@ function sp_E(s){
   T(s,x1-4,y0+12,'DISTINCT + BROAD',mono({'font-size':7,fill:C.accent,'text-anchor':'end'}));
   T(s,x0+4,y1-6,'WEAK',mono({'font-size':7,fill:C.muted2}));
   T(s,x1-4,y1-6,'BROAD / ME-TOO',mono({'font-size':7,fill:C.muted2,'text-anchor':'end'}));
-  const pts=[{n:'Guava',x:.8,y:.82,acc:1},{n:'HN Cherry',x:.55,y:.5},{n:'WC Mango',x:.4,y:.42},{n:'HN Pineapple',x:.6,y:.38},{n:'Truly',x:.35,y:.3}];
+  const pts=[{n:'Guava',x:.8,y:.82,acc:1},{n:'HN Passion',x:.55,y:.5},{n:'WC Mango',x:.4,y:.42},{n:'Truly Pine',x:.6,y:.38},{n:'Nutrl Pine',x:.35,y:.3}];
   const X=v=>x0+v*(x1-x0),Y=v=>y1-v*(y1-y0);
   pts.forEach(p=>{add(s,'circle',{cx:X(p.x),cy:Y(p.y),r:p.acc?8:5.5,fill:p.acc?C.accent:C.muted,'fill-opacity':p.acc?1:.45});
     T(s,X(p.x),Y(p.y)-(p.acc?13:10),p.n,Object.assign(fr({'font-size':p.acc?12:9.5,fill:p.acc?C.accent:C.muted,'text-anchor':'middle'})));});
