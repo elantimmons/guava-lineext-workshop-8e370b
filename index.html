@@ -392,10 +392,10 @@ const COMPS=[
     src:'Illustrative placeholder data for chart selection. Modeled on the WCI Segmented Consumer Appeal format.'
   },
   options:[
-    {id:'A',title:'Segmented appeal donut',cap:'FIG · GUAVA APPEAL BY TIER',draw:ap_A,
-     edu:'The WCI donut, restyled: three tiers from Appealing out to Exceptional, each with its <b>consumer count</b>. Familiar to anyone who has seen a WCI report and reads in one glance.'},
-    {id:'B',title:'Three tiered bars: Guava + line w/o + line w/ (your pick)',cap:'FIG · APPEAL TIERS + REACH +12 PTS',draw:ap_B,
-     edu:'Your chosen view, rebuilt: <b>three bars</b>, Guava alone, the line without Guava, and the line with it, each <b>stacked into Appealing / Very Good / Exceptional</b>. Guava\'s tier numbers are called out as counts and % of consumers (like the donut), and the <b>+12 pt lift</b> between the line bars is bracketed.'},
+    {id:'A',title:'Segmented appeal donut (your pick, paired with B)',cap:'FIG · GUAVA APPEAL BY TIER',draw:ap_A,
+     edu:'Your chosen "Guava breakdown" chart: the WCI donut split into <b>Appealing / Very Good / Exceptional</b> with each tier\'s <b>consumer count</b>. This carries Guava\'s own composition, so Option B can stay simple.'},
+    {id:'B',title:'Line reach, without vs with Guava (your pick, simplified)',cap:'FIG · TOTAL REACH +12 PTS',draw:ap_B,
+     edu:'Your chosen "portfolio lift" chart, simplified to <b>two bars</b>, the line without Guava vs with it, with the <b>+12 pt</b> lift bracketed. Split apart from the Guava breakdown (Option A) so neither chart is overloaded.'},
     {id:'C',title:'Incremental reach waterfall',cap:'FIG · WHERE THE +12 PTS COMES FROM',draw:ap_C,
      edu:'A waterfall from the base line reach, <b>adding Guava\'s net-new and subtracting the small internal overlap</b> to land on the new total. Honest and detailed; best when someone wants the math.'},
     {id:'D',title:'Appeal ladder with percentile',cap:'FIG · TIERS + 92ND PERCENTILE',draw:ap_D,
@@ -683,31 +683,26 @@ function ap_A(s){
   T(s,cx,cy+r+22,'GUAVA APPEAL BY TIER (ILLUSTRATIVE)',mono({'font-size':7.5,fill:C.muted2,'text-anchor':'middle'}));
 }
 function ap_B(s){
-  s.setAttribute('viewBox','0 0 440 270');
-  const y0=64,y1=212,vmax=80;const Y=v=>y1-(v/vmax)*(y1-y0);
-  // Guava tier key (counts + % of consumers) up top, doubles as the colour legend
-  const leg=[['Exceptional','3.1M','1.2%',C.accent],['Very Good','9.4M','4%',C.accentB],['Appealing','47M','18%',C.tint]];
-  T(s,70,18,'GUAVA BY TIER',mono({'font-size':8,fill:C.muted2}));
-  leg.forEach((g,i)=>{const y=30+i*15;add(s,'rect',{x:70,y:y-9,width:10,height:10,rx:2,fill:g[3],'fill-opacity':i===2?.55:.9});
-    T(s,86,y,g[0],{'font-family':'Inter','font-size':10,fill:C.ink,'font-weight':500});
-    T(s,168,y,g[1]+' consumers · '+g[2]+' of category',mono({'font-size':8.5,fill:C.muted}));});
-  // gridlines
+  s.setAttribute('viewBox','0 0 440 250');
+  const y0=48,y1=196,vmax=80;const Y=v=>y1-(v/vmax)*(y1-y0);
+  // tier key (for the line composition)
+  const TIER=[['Exceptional',C.accent],['Very Good',C.accentB],['Appealing',C.tint]];
+  let lx=70;TIER.forEach(t=>{add(s,'rect',{x:lx,y:18,width:10,height:10,rx:2,fill:t[1],'fill-opacity':t[0]==='Appealing'?.55:.92});
+    T(s,lx+15,27,t[0],{'font-family':'Inter','font-size':9.5,fill:C.ink});lx+=t[0].length*6+34;});
   [0,20,40,60,80].forEach(v=>{add(s,'line',{x1:70,y1:Y(v),x2:412,y2:Y(v),stroke:C.ink,opacity:.06});
     T(s,62,Y(v)+3,v+'%',mono({'text-anchor':'end'}));});
   const COL=[C.tint,C.accentB,C.accent]; // Appealing, Very Good, Exceptional (bottom->top)
-  const bars=[{lab:'GUAVA ALONE',x:110,seg:[18,4,1.2],acc:1},
-    {lab:'LINE WITHOUT',x:210,seg:[44,12,5]},{lab:'LINE WITH GUAVA',x:310,seg:[53,14,6]}];
-  const bw=64;
+  const bars=[{lab:'WITHOUT GUAVA',x:140,seg:[44,12,5]},{lab:'WITH GUAVA',x:282,seg:[53,14,6],acc:1}];
+  const bw=92;
   bars.forEach(b=>{let cum=0;
     b.seg.forEach((v,ti)=>{const yTop=Y(cum+v);add(s,'rect',{x:b.x,y:yTop,width:bw,height:Y(cum)-yTop,fill:COL[ti],'fill-opacity':ti===0?.55:.92});cum+=v;});
     const tot=b.seg.reduce((a,c)=>a+c,0);
-    T(s,b.x+bw/2,Y(tot)-8,(tot<30?tot.toFixed(1):tot)+'%',Object.assign(fr({'font-size':14,fill:b.acc?C.accent:C.ink,'text-anchor':'middle'})));
-    T(s,b.x+bw/2,y1+15,b.lab,mono({'font-size':7.5,fill:b.acc?C.accent:C.muted,'text-anchor':'middle'}));});
-  // increase between line-without and line-with
-  add(s,'line',{x1:bars[1].x+bw/2,y1:Y(61),x2:bars[2].x+bw/2,y2:Y(61),stroke:C.accent,'stroke-dasharray':'3 2','stroke-opacity':.45});
-  add(s,'line',{x1:bars[2].x+bw+7,y1:Y(73),x2:bars[2].x+bw+7,y2:Y(61),stroke:C.accent,'stroke-width':1});
-  T(s,bars[2].x+bw+11,Y(67)+3,'+12 PTS',mono({'font-size':9,fill:C.accent}));
-  T(s,70,250,'GUAVA ALONE · LINE WITHOUT · LINE WITH · EACH STACKED BY APPEAL TIER',mono({'font-size':7.5,fill:C.muted2}));
+    T(s,b.x+bw/2,Y(tot)-9,tot+'%',Object.assign(fr({'font-size':18,fill:b.acc?C.accent:C.ink,'text-anchor':'middle'})));
+    T(s,b.x+bw/2,y1+16,b.lab,mono({'font-size':8,fill:b.acc?C.accent:C.muted,'text-anchor':'middle'}));});
+  add(s,'line',{x1:bars[0].x+bw/2,y1:Y(61),x2:bars[1].x+bw/2,y2:Y(61),stroke:C.accent,'stroke-dasharray':'3 2','stroke-opacity':.45});
+  add(s,'line',{x1:bars[1].x+bw+9,y1:Y(73),x2:bars[1].x+bw+9,y2:Y(61),stroke:C.accent,'stroke-width':1});
+  T(s,bars[1].x+bw+14,Y(67)+3,'+12 PTS',mono({'font-size':10,fill:C.accent}));
+  T(s,70,230,'TOTAL -196 LINE REACH, WITHOUT vs WITH GUAVA',mono({'font-size':7.5,fill:C.muted2}));
 }
 function ap_C(s){
   s.setAttribute('viewBox','0 0 440 250');
@@ -753,33 +748,40 @@ function nm_A(s){
   // y: likability 70-100, x: 0-30%
   const X=v=>x0+(v/30)*(x1-x0), Y=v=>y1-((v-70)/30)*(y1-y0);
   const cx=(x0+x1)/2, cy=(y0+y1)/2;
-  // clean frame (no heavy background)
+  // clean frame (no heavy background) + clip so curves run off both edges
   add(s,'rect',{x:x0,y:y0,width:x1-x0,height:y1-y0,fill:C.surface,stroke:C.ink,'stroke-opacity':.14});
+  const clip=add(s,'clipPath',{id:'nmclip'});add(clip,'rect',{x:x0,y:y0,width:x1-x0,height:y1-y0});
   // diagonal A: top-left -> bottom-right (full).  diagonal B: top-right -> meets A at centre (stops there).
   add(s,'line',{x1:x0,y1:y0,x2:x1,y2:y1,stroke:C.ink,'stroke-opacity':.18});
   add(s,'line',{x1:x1,y1:y0,x2:cx,y2:cy,stroke:C.ink,'stroke-opacity':.18});
-  // three labelled zones
-  T(s,196,58,'NICHE',fr({'font-size':13,'font-style':'italic',fill:C.muted2,'text-anchor':'middle'}));
-  T(s,196,74,'FAVORITES',mono({'font-size':7.5,fill:C.muted2,'text-anchor':'middle'}));
-  T(s,336,158,'GREAT MASS',fr({'font-size':13,'font-style':'italic',fill:C.muted2,'text-anchor':'middle'}));
-  T(s,336,174,'APPEAL',mono({'font-size':7.5,fill:C.muted2,'text-anchor':'middle'}));
-  T(s,134,184,'UNDESIRABLE',mono({'font-size':7.5,fill:C.muted2,'text-anchor':'middle'}));
+  // three labelled zones, each kept inside its own triangle
+  T(s,188,58,'NICHE',fr({'font-size':13,'font-style':'italic',fill:C.muted2,'text-anchor':'middle'}));
+  T(s,188,74,'FAVORITES',mono({'font-size':7.5,fill:C.muted2,'text-anchor':'middle'}));
+  T(s,350,98,'GREAT MASS',fr({'font-size':13,'font-style':'italic',fill:C.muted2,'text-anchor':'middle'}));
+  T(s,350,114,'APPEAL',mono({'font-size':7.5,fill:C.muted2,'text-anchor':'middle'}));
+  T(s,132,184,'UNDESIRABLE',mono({'font-size':7.5,fill:C.muted2,'text-anchor':'middle'}));
   // shade Guava's area: under its curve and above the undesirable diagonal (A)
-  add(s,'path',{d:`M${X(9)} ${Y(91)} L${X(10)} ${Y(91)} L${X(15)} ${Y(90)} L${X(20)} ${Y(88)} L${X(25)} ${Y(85)} L${X(28)} ${Y(82)} L${X(28)} ${Y(72)} Z`,fill:C.accent,'fill-opacity':.1});
+  add(s,'path',{d:`M${X(9)} ${Y(91)} L${X(10)} ${Y(91)} L${X(15)} ${Y(90)} L${X(20)} ${Y(88)} L${X(25)} ${Y(85)} L${X(28)} ${Y(82)} L${X(28)} ${Y(72)} Z`,fill:C.accent,'fill-opacity':.1,'clip-path':'url(#nmclip)'});
   // axes ticks
   [70,80,90,100].forEach(v=>T(s,x0-8,Y(v)+3,v+'%',mono({'text-anchor':'end'})));
   [0,10,20,30].forEach(v=>T(s,X(v),y1+15,v+'%',mono({'text-anchor':'middle'})));
-  // curves (no on-chart labels, no end dots)
-  function curve(pts,col,w){let d='';pts.forEach((p,i)=>d+=(i?'L':'M')+X(p[0])+' '+Y(p[1])+' ');add(s,'path',{d,fill:'none',stroke:col,'stroke-width':w});}
-  curve([[1,95],[4,94],[7,89],[11,82],[16,76],[20,72],[23,70.5]],C.green,1.8);   // niche competitor
-  curve([[1,86],[5,85],[10,84],[15,82],[20,79],[24,75],[27,71]],C.muted,1.8);    // broad competitor
-  curve([[1,92],[5,92],[10,91],[15,90],[20,88],[25,85],[28,82]],C.accent,2.4);   // Guava (no dot)
+  // curves: extrapolate a point past each end so they run off both edges, then clip to the frame
+  function curve(pts,col,w,dash){
+    const n=pts.length;
+    const m0=(pts[1][1]-pts[0][1])/(pts[1][0]-pts[0][0]);
+    const mn=(pts[n-1][1]-pts[n-2][1])/(pts[n-1][0]-pts[n-2][0]);
+    const all=[[-3,pts[0][1]+m0*(-3-pts[0][0])],...pts,[33,pts[n-1][1]+mn*(33-pts[n-1][0])]];
+    let d='';all.forEach((p,i)=>d+=(i?'L':'M')+X(p[0])+' '+Y(p[1])+' ');
+    const a={d,fill:'none',stroke:col,'stroke-width':w,'clip-path':'url(#nmclip)'};if(dash)a['stroke-dasharray']=dash;add(s,'path',a);}
+  curve([[1,95],[4,94],[7,89],[11,82],[16,76],[20,72],[23,70.5]],C.green,2);        // HN Passion Fruit (green, solid)
+  curve([[1,86],[5,85],[10,84],[15,82],[20,79],[24,75],[27,71]],C.ink2,1.8,'7 4');  // WC Mango (dark, dashed)
+  curve([[1,92],[5,92],[10,91],[15,90],[20,88],[25,85],[28,82]],C.accent,2.6);      // Guava (wine, solid, on top)
   // axis titles
   T(s,12,cy,'LIKABILITY',Object.assign(mono({'font-size':8,fill:C.muted,'text-anchor':'middle'}),{transform:`rotate(-90 12 ${cy})`}));
   T(s,cx,y1+30,'PERCENT OF CONSUMERS',mono({'font-size':8,fill:C.muted,'text-anchor':'middle'}));
   // colour key (names live here, not on the chart)
-  const leg=[['-196 Guava',C.accent],['White Claw Mango',C.muted],['HN Passion Fruit',C.green]];
-  let lx=58;leg.forEach(g=>{add(s,'line',{x1:lx,y1:262,x2:lx+16,y2:262,stroke:g[1],'stroke-width':3});
+  const leg=[['-196 Guava',C.accent,null],['White Claw Mango',C.ink2,'5 3'],['HN Passion Fruit',C.green,null]];
+  let lx=58;leg.forEach(g=>{const a={x1:lx,y1:262,x2:lx+16,y2:262,stroke:g[1],'stroke-width':3};if(g[2])a['stroke-dasharray']=g[2];add(s,'line',a);
     T(s,lx+22,265,g[0],{'font-family':'Inter','font-size':10,fill:C.ink});lx+=g[0].length*6.2+40;});
 }
 function nm_B(s){
