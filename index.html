@@ -351,7 +351,7 @@ const COMPS=[
       ['White Claw Mango',{t:'61%',acc:1},'44%'],
       ['High Noon Pineapple','58%','47%'],
       ['Truly Tropical','49%','41%'],
-      [{t:'Average steal-share',b:1},{t:'58%',acc:1},'—'],
+      [{t:'Average steal-share',b:1},{t:'58%',acc:1},'n/a'],
     ],
     src:'Illustrative placeholder data for chart selection. Real Tastry overlap output to follow.'
   },
@@ -564,7 +564,7 @@ function ws_C(s){
     const op=diag?.04:(v/70)*0.85+.04;const isG=(r===0||cc===0)&&!diag;
     add(s,'rect',{x:x+1,y:y+1,width:cell-2,height:cell-2,fill:diag?C.ink:(isG?C.accent:C.muted),opacity:diag?.04:op,stroke:C.line,rx:2});
     if(!diag)T(s,x+cell/2,y+cell/2+3,v+'%',mono({'font-size':9.5,'text-anchor':'middle',fill:op>.45?C.paper:C.ink}));
-    else T(s,x+cell/2,y+cell/2+3,'—',mono({'font-size':9,'text-anchor':'middle',fill:C.muted2}));
+    else T(s,x+cell/2,y+cell/2+3,'-',mono({'font-size':9,'text-anchor':'middle',fill:C.muted2}));
   }
   T(s,ox,oy+5*cell+20,'GUAVA ROW STAYS PALE = LOW OVERLAP WITH THE LINE',mono({'font-size':7.5,fill:C.accent}));
 }
