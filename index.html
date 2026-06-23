@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>-196 Guava · Line-Extension Visualization Workshop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F4F0EA; --paper2:#EFEAE1; --paper3:#E7E0D3;
+    --surface:#FBF9F4; --ink:#0E0E10; --ink2:#1C1C1F;
+    --muted:#6B6258; --muted2:#8A8278; --line:rgba(14,14,16,0.12); --line2:rgba(14,14,16,0.07);
+    --accent:#7A2E1F; --accent2:#B14A2E; --accent-bright:#D9714F;
+    --tint:#D9CFC1; --green:#2F6B4A;
+    --r-sm:6px; --r-md:10px; --r-lg:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);font-family:'Inter',sans-serif;color:var(--ink);
+     -webkit-font-smoothing:antialiased;line-height:1.5}
+  .mono{font-family:'JetBrains Mono',monospace}
+  .fr{font-family:'Fraunces',serif}
+  em{font-family:'Fraunces',serif;font-style:italic;color:var(--accent)}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(20px,5vw,56px)}
+  .eyebrow{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;
+     text-transform:uppercase;color:var(--muted);display:inline-flex;align-items:center;gap:11px}
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--muted2)}
+
+  /* top nav */
+  .nav{position:sticky;top:0;z-index:50;background:rgba(244,240,234,.86);
+     backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav .wrap{display:flex;align-items:center;gap:18px;height:58px}
+  .nav .logo{display:flex;align-items:center;color:var(--ink);height:20px}
+  .nav .logo svg{height:20px;width:auto;display:block}
+  .nav .links{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap}
+  .nav .links a{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.07em;
+     text-transform:uppercase;color:var(--muted);text-decoration:none;padding:6px 9px;border-radius:999px}
+  .nav .links a:hover{color:var(--ink);background:var(--paper2)}
+
+  /* hero / intro */
+  .hero{padding:clamp(44px,8vw,96px) 0 clamp(30px,5vw,52px)}
+  .hero h1{font-family:'Fraunces',serif;font-weight:300;font-size:clamp(34px,5.4vw,62px);
+     line-height:1.03;letter-spacing:-.03em;max-width:18ch;margin:18px 0 0}
+  .hero h1 em{color:var(--accent)}
+  .hero .lead{font-size:clamp(15px,1.5vw,18px);color:var(--muted);max-width:64ch;margin-top:24px;line-height:1.65}
+  .hero .lead b{color:var(--ink);font-weight:500}
+
+  .howto{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);
+     border-radius:var(--r-lg);overflow:hidden;background:var(--surface);margin-top:40px}
+  .howto .cell{padding:22px 24px;border-right:1px solid var(--line)}
+  .howto .cell:last-child{border-right:none}
+  .howto .n{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--accent);letter-spacing:.1em}
+  .howto h4{font-family:'Fraunces',serif;font-weight:400;font-size:18px;margin:10px 0 7px;letter-spacing:-.01em}
+  .howto p{font-size:13px;color:var(--muted);line-height:1.55}
+  @media(max-width:760px){.howto{grid-template-columns:1fr}.howto .cell{border-right:none;border-bottom:1px solid var(--line)}}
+
+  .disc{margin-top:26px;background:rgba(122,46,31,0.055);border:1px solid var(--line);
+     border-left:3px solid var(--accent);border-radius:var(--r-md);padding:15px 18px;max-width:none}
+  .disc .dt{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.13em;
+     text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+  .disc p{font-size:13px;color:var(--ink2);line-height:1.6}
+  .disc b{color:var(--ink);font-weight:600}
+
+  /* section shell */
+  section.comp{padding:clamp(52px,7vw,92px) 0;border-top:1px solid var(--line)}
+  .sec-head{display:flex;align-items:flex-start;gap:30px;flex-wrap:wrap}
+  .sec-head .left{flex:1;min-width:320px}
+  .sec-head h2{font-family:'Fraunces',serif;font-weight:300;font-size:clamp(26px,3.4vw,40px);
+     letter-spacing:-.025em;line-height:1.06;margin:14px 0 0}
+  .sec-head h2 .agree{display:block;font-size:13px;letter-spacing:.04em;color:var(--muted2);
+     font-family:'JetBrains Mono',monospace;text-transform:uppercase;margin-top:10px;font-weight:400}
+  .oneline{font-size:clamp(15px,1.5vw,18px);line-height:1.6;max-width:56ch;margin-top:20px;color:var(--ink2)}
+  .oneline b{color:var(--accent);font-weight:500}
+  .qcard{flex:0 0 312px;background:var(--ink);color:var(--paper);border-radius:var(--r-lg);padding:22px 24px}
+  .qcard .lab{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.16em;
+     text-transform:uppercase;color:var(--accent-bright)}
+  .qcard .q{font-family:'Fraunces',serif;font-size:20px;line-height:1.3;margin-top:12px;font-weight:300}
+  .qcard .map{margin-top:16px;padding-top:14px;border-top:1px solid rgba(244,240,234,.18);
+     font-size:12px;color:#cfc7ba;line-height:1.55}
+  .qcard .map b{color:var(--paper);font-weight:500}
+  .qcard .goal{margin-top:14px;display:flex;align-items:flex-start;gap:9px}
+  .qcard .goal .gi{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.1em;color:var(--accent-bright);
+     border:1px solid rgba(217,113,79,.4);border-radius:999px;padding:2px 8px;white-space:nowrap;margin-top:1px}
+  .qcard .goal .gt{font-size:12px;color:#e7dfd2;line-height:1.5}
+
+  .block-label{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;
+     text-transform:uppercase;color:var(--muted);margin:44px 0 16px;display:flex;align-items:center;gap:12px}
+  .block-label::after{content:"";flex:1;height:1px;background:var(--line)}
+  .block-label .tag{background:var(--paper2);border:1px solid var(--line);border-radius:999px;
+     padding:3px 10px;color:var(--muted2);font-size:10px}
+
+  /* context two-column */
+  .twocol{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  @media(max-width:880px){.twocol{grid-template-columns:1fr}}
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:22px 24px}
+  .panel .ptitle{font-family:'Fraunces',serif;font-size:18px;font-weight:400;letter-spacing:-.01em;margin-bottom:4px}
+  .panel .psub{font-size:12.5px;color:var(--muted);line-height:1.5;margin-bottom:16px}
+
+  table.data{width:100%;border-collapse:collapse;font-size:12.5px}
+  table.data th{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.06em;
+     text-transform:uppercase;color:var(--muted2);text-align:right;padding:7px 8px;border-bottom:1px solid var(--line);font-weight:500}
+  table.data th:first-child,table.data td:first-child{text-align:left}
+  table.data td{padding:8px;border-bottom:1px solid var(--line2);text-align:right;font-variant-numeric:tabular-nums}
+  table.data td:first-child{color:var(--ink);font-weight:500}
+  table.data td.acc{color:var(--accent);font-weight:600}
+  table.data tr:last-child td{border-bottom:none}
+  .src{font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--muted2);margin-top:12px;letter-spacing:.04em}
+
+  .goalpanel .glist{list-style:none;margin:4px 0 0}
+  .goalpanel .glist li{display:flex;gap:11px;padding:10px 0;border-bottom:1px solid var(--line2);font-size:13.5px;line-height:1.5;color:var(--ink2)}
+  .goalpanel .glist li:last-child{border-bottom:none}
+  .goalpanel .glist .ic{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--accent);margin-top:1px}
+  .goalpanel .glist b{color:var(--ink);font-weight:600}
+
+  /* option grid */
+  .opts{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+  @media(max-width:880px){.opts{grid-template-columns:1fr}}
+  .opt{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);
+     padding:20px 22px 18px;display:flex;flex-direction:column;transition:border-color .2s,box-shadow .2s}
+  .opt.sel{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+  .opt .ohead{display:flex;align-items:center;gap:10px;margin-bottom:3px}
+  .opt .obadge{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+     color:var(--accent);border:1px solid var(--line);border-radius:999px;padding:3px 9px}
+  .opt .obadge .d{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--accent);margin-right:6px;vertical-align:middle}
+  .opt .cbadge{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.06em;text-transform:uppercase;
+     color:var(--green);display:none}
+  .opt.hascomment .cbadge{display:inline}
+  .opt h3{font-family:'Fraunces',serif;font-weight:400;font-size:18px;letter-spacing:-.01em;line-height:1.15;margin:8px 0 2px}
+  .opt .figframe{background:var(--paper);border:1px solid var(--line2);border-radius:var(--r-md);padding:10px 8px;margin:10px 0 4px}
+  .opt .fig{width:100%;height:auto;display:block}
+  .opt .figcap{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.1em;
+     text-transform:uppercase;color:var(--muted2);margin:10px 0 0}
+  .opt .edu{font-size:13px;color:var(--muted);line-height:1.6;flex:1;margin-top:10px}
+  .opt .edu b{color:var(--ink);font-weight:500}
+  .opt .actions{margin-top:16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .opt .pickbtn{font-family:'JetBrains Mono',monospace;
+     font-size:11px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;
+     border:1px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;padding:8px 16px;transition:.15s}
+  .opt .pickbtn:hover{background:var(--paper2)}
+  .opt.sel .pickbtn{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+  .opt .commentbtn{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;
+     cursor:pointer;border:none;background:transparent;color:var(--muted);padding:8px 4px;text-decoration:underline;text-underline-offset:3px}
+  .opt .commentbtn:hover{color:var(--ink)}
+  .opt .commentwrap{margin-top:12px;display:none}
+  .opt .commentwrap.open{display:block}
+  .opt textarea{width:100%;min-height:62px;resize:vertical;font-family:'Inter',sans-serif;font-size:13px;color:var(--ink);
+     background:var(--paper);border:1px solid var(--line);border-radius:var(--r-md);padding:10px 12px;line-height:1.5}
+  .opt textarea:focus{outline:none;border-color:var(--accent)}
+  .opt .chint{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted2);margin-top:6px}
+
+  .caveat{margin-top:30px;background:var(--paper2);border:1px solid var(--line);border-left:3px solid var(--accent);
+     border-radius:var(--r-md);padding:18px 22px}
+  .caveat .ct{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.12em;
+     text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+  .caveat p{font-size:13.5px;color:var(--ink2);line-height:1.6}
+  .caveat p+p{margin-top:8px}
+  .caveat b{color:var(--ink);font-weight:600}
+
+  /* floating selection panel */
+  .selfab{position:fixed;right:22px;bottom:22px;z-index:80;background:var(--ink);color:var(--paper);
+     border:none;border-radius:999px;padding:13px 20px;font-family:'JetBrains Mono',monospace;font-size:12px;
+     letter-spacing:.06em;cursor:pointer;box-shadow:0 8px 30px rgba(40,30,20,.28);display:flex;align-items:center;gap:9px}
+  .selfab .cnt{background:var(--accent-bright);color:var(--ink);border-radius:999px;padding:1px 8px;font-weight:500}
+  .selpanel{position:fixed;right:22px;bottom:76px;z-index:80;width:min(400px,calc(100vw - 44px));
+     background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:0 18px 50px rgba(40,30,20,.26);
+     padding:20px 22px;display:none}
+  .selpanel.open{display:block}
+  .selpanel h4{font-family:'Fraunces',serif;font-weight:400;font-size:19px;margin-bottom:4px}
+  .selpanel .sp-sub{font-size:12px;color:var(--muted);margin-bottom:14px;line-height:1.5}
+  .selpanel .sp-list{font-size:13px;max-height:44vh;overflow:auto}
+  .selpanel .sp-m{padding:9px 0;border-bottom:1px solid var(--line2)}
+  .selpanel .sp-m .mt{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.08em;
+     text-transform:uppercase;color:var(--muted2)}
+  .selpanel .sp-m .picks{color:var(--ink);margin-top:3px}
+  .selpanel .sp-m .picks .none{color:var(--muted2);font-style:italic}
+  .selpanel .sp-m .cmt{color:var(--green);margin-top:3px;font-size:12px;line-height:1.45}
+  .selpanel .sp-m .cmt::before{content:"“ ";color:var(--muted2)}
+  .selpanel .sp-m .cmt::after{content:" ”";color:var(--muted2)}
+  .selpanel .sp-actions{display:flex;gap:9px;margin-top:16px}
+  .selpanel button.act{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;
+     cursor:pointer;border-radius:999px;padding:9px 15px;border:1px solid var(--ink);background:transparent;color:var(--ink)}
+  .selpanel button.act.primary{background:var(--ink);color:var(--paper)}
+  .selpanel .copied{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--green);margin-top:10px;display:none}
+
+  footer{border-top:1px solid var(--line);padding:40px 0 90px;margin-top:30px}
+  footer .ft{font-size:12.5px;color:var(--muted);line-height:1.6;max-width:74ch}
+  footer .ft b{color:var(--ink2);font-weight:500}
+  footer .sig{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;
+     text-transform:uppercase;color:var(--muted2);margin-top:18px}
+</style>
+</head>
+<body>
+
+<div class="nav">
+  <div class="wrap">
+    <span class="logo" id="navlogo"></span>
+    <nav class="links">
+      <a href="#intro">Intro</a>
+      <a href="#whitespace">01 Whitespace</a>
+      <a href="#steal">02 Steal-share</a>
+      <a href="#appeal">03 Appeal</a>
+      <a href="#nichemass">04 Niche/Mass</a>
+      <a href="#insights">05 Insights</a>
+      <a href="#supporting">06 Supporting</a>
+    </nav>
+  </div>
+</div>
+
+<header class="hero" id="intro">
+  <div class="wrap">
+    <span class="eyebrow">-196 line extension · SGS · Chart workshop</span>
+    <h1>Every chart for the <em>-196 Guava</em> recommendation, every way to show it.</h1>
+    <p class="lead">Before I build the executive one-pager that asks SGS to greenlight <b>-196 Guava</b>, this page lets you
+      tune the visuals. The pitch has two halves: first, prove Guava fills the <b>largest open gap</b> in the category without
+      cannibalizing the rest of the -196 line; second, show how much <b>competitor volume</b> it pulls back. For each component
+      below you'll see several ways to draw the same story. Select the ones that read best, comment where something needs
+      changing, and I'll assemble your picks into the final document.</p>
+
+    <div class="howto">
+      <div class="cell"><div class="n">01</div><h4>Compare the variations</h4>
+        <p>Every option under a component shows the same point a different way. The caption under each explains what it is and who it's for.</p></div>
+      <div class="cell"><div class="n">02</div><h4>Select what you like</h4>
+        <p>Click <b>Use this</b> on any option (pick more than one if you want to A/B them). You can also pick supporting components to add.</p></div>
+      <div class="cell"><div class="n">03</div><h4>Comment, then send back</h4>
+        <p>Hit <b>Comment</b> on anything that needs a tweak. Your picks and notes collect in the bottom-right button; copy and send them to me.</p></div>
+    </div>
+
+    <div class="disc">
+      <div class="dt">Read this first · about the data</div>
+      <p>This is a <b>visualization workshop, not the final numbers.</b> Every figure shown for <b>-196 Guava is illustrative</b>,
+        built to show a best-case version of the story so you can judge the chart, not the result. The rest of the <b>-196 line
+        (Double Lemon, Grapefruit, Peach, Kiwi) and the competitors (High Noon Cherry and others) are real products</b> used as
+        stand-ins. Real Tastry model output replaces all of it before anything reaches SGS.</p>
+    </div>
+  </div>
+</header>
+
+<main id="sections"></main>
+
+<footer>
+  <div class="wrap">
+    <p class="ft">Workshop page for the <b>-196 Guava line-extension recommendation</b> prepared for SGS. Styled to the Tastry
+      website design specification: warm paper, ink line-work, a single wine accent, Fraunces / Inter / JetBrains&nbsp;Mono.
+      All Guava figures are <b>illustrative placeholders</b> pending real Tastry model output; line-mates and competitors are real
+      products used as examples. Nothing here is final or client-ready.</p>
+    <p class="sig">Tastry · -196 Guava line extension · chart selection workshop</p>
+  </div>
+</footer>
+
+<button class="selfab" id="selfab">My selections <span class="cnt" id="selcnt">0</span></button>
+<div class="selpanel" id="selpanel">
+  <h4 class="fr">Your picks &amp; comments</h4>
+  <p class="sp-sub">Select the best chart for each component and comment on anything that needs a change, then copy the summary and send it back to me.</p>
+  <div class="sp-list" id="splist"></div>
+  <div class="sp-actions">
+    <button class="act primary" id="copybtn">Copy summary</button>
+    <button class="act" id="clearbtn">Clear all</button>
+  </div>
+  <div class="copied" id="copied">Copied to clipboard.</div>
+</div>
+
+<script>
+/* ============================ logo ============================ */
+document.getElementById('navlogo').innerHTML =
+  '<span style="font-family:Fraunces,serif;font-weight:400;font-size:21px;letter-spacing:-.02em;color:var(--ink)">tastry</span>';
+
+/* ============================ svg helpers ============================ */
+const NS='http://www.w3.org/2000/svg';
+const C={ink:'#0E0E10',ink2:'#1C1C1F',muted:'#6B6258',muted2:'#8A8278',accent:'#7A2E1F',accent2:'#B14A2E',accentB:'#D9714F',
+  tint:'#D9CFC1',green:'#2F6B4A',paper:'#F4F0EA',paper2:'#EFEAE1',surface:'#FBF9F4',line:'rgba(14,14,16,0.12)'};
+const MONO='JetBrains Mono', FRAU='Fraunces';
+function E(t,a){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e;}
+function add(p,t,a){const e=E(t,a);p.appendChild(e);return e;}
+function T(p,x,y,s,o={}){const e=E('text',Object.assign({x,y},o));e.textContent=s;p.appendChild(e);return e;}
+function mono(extra={}){return Object.assign({'font-family':MONO,'font-size':9,fill:C.muted2,'letter-spacing':'.5'},extra);}
+function fr(extra={}){return Object.assign({'font-family':FRAU,'font-size':13,fill:C.ink},extra);}
+function svg(vb){return E('svg',{viewBox:vb,class:'fig',preserveAspectRatio:'xMidYMid meet'});}
+function vcirc(s,cx,cy,r,fill,op){add(s,'circle',{cx,cy,r,fill,'fill-opacity':op,stroke:fill,'stroke-width':1.4,'stroke-opacity':.6});}
+function pol(cx,cy,r,deg){const a=(deg-90)*Math.PI/180;return[cx+r*Math.cos(a),cy+r*Math.sin(a)];}
+function arcPath(cx,cy,r,a0,a1){const[x0,y0]=pol(cx,cy,r,a0),[x1,y1]=pol(cx,cy,r,a1);const large=(a1-a0)%360>180?1:0;return`M${x0} ${y0} A${r} ${r} 0 ${large} 1 ${x1} ${y1}`;}
+function ring(s,cx,cy,r,w,frac,col,trackOp){add(s,'circle',{cx,cy,r,fill:'none',stroke:C.ink,'stroke-opacity':trackOp==null?.1:trackOp,'stroke-width':w});
+  if(frac>0){const p=add(s,'path',{d:arcPath(cx,cy,r,0,Math.max(0.001,frac*359.9)),fill:'none',stroke:col,'stroke-width':w,'stroke-linecap':'round'});}}
+
+/* ============================ shared illustrative data ============================ */
+const LINE=[ // existing -196 line, real flavors, palate-space coords (x: tart->sweet, y: citrus->tropical)
+  {n:'Double Lemon',x:.12,y:.16,col:'#C9B24A'},
+  {n:'Grapefruit',  x:.30,y:.30,col:'#C77E5A'},
+  {n:'Peach',       x:.60,y:.50,col:'#D98E6B'},
+  {n:'Kiwi',        x:.46,y:.66,col:'#6E8F4E'},
+];
+const GUAVA={n:'-196 Guava',x:.80,y:.83,col:C.accent};
+const COMPET=[ // real competitors + illustrative steal-share
+  {n:'High Noon Cherry',   overlap:64, csp:53},
+  {n:'High Noon Pineapple',overlap:58, csp:47},
+  {n:'White Claw Mango',   overlap:61, csp:44},
+  {n:'Truly Tropical',     overlap:49, csp:41},
+];
+
+/* ============================ component data model ============================ */
+const COMPS=[
+/* ---------- 01 WHITESPACE ---------- */
+{
+  id:'whitespace', num:'01', name:'Product-line whitespace & fit',
+  agree:'Part one · find the gap',
+  question:'Where is the biggest open space in the -196 line, and does Guava fill it without cannibalizing the others?',
+  oneLine:'The first job of the one-pager is to prove Guava is <b>additive, not redundant</b>: it should sit in territory the current line does not cover, so it pulls in new drinkers instead of splitting the ones -196 already has.',
+  map:'Illustrative: Guava averages <b>~11% palate overlap</b> with its four line-mates and opens <b>~18 pts of net-new reach</b>.',
+  goal:{ic:'GOAL',t:'Minimize overlap with the rest of the line. Maximize new space covered.'},
+  context:{
+    title:'The numbers behind these views',
+    sub:'Illustrative palate-overlap of each -196 flavor with Guava, plus the net-new category reach Guava is modeled to add. Lower overlap is better here.',
+    cols:['-196 flavor','Palate overlap w/ Guava','Shared profile'],
+    rows:[
+      ['Double Lemon',{t:'6%',acc:1},'tart citrus'],
+      ['Grapefruit',{t:'9%',acc:1},'tart citrus'],
+      ['Peach','14%','sweet stone-fruit'],
+      ['Kiwi','15%','sweet tropical'],
+      [{t:'Guava net-new reach',b:1},{t:'+18 pts',acc:1},'sweet-tropical gap'],
+    ],
+    src:'Illustrative placeholder data for chart selection. Real Tastry overlap output to follow.'
+  },
+  options:[
+    {id:'A',title:'Proportional palate Venn',cap:'FIG · LINE OVERLAP, GUAVA SET APART',draw:ws_A,
+     edu:'The four current flavors cluster and overlap each other; <b>Guava sits almost on its own</b>, just clipping the line. The literal picture of "fills the gap, barely overlaps." Closest to the Palette-Space Venn you have used before.'},
+    {id:'B',title:'Palate-space territory map',cap:'FIG · WHERE EACH FLAVOR LIVES',draw:ws_B,
+     edu:'A 2-axis map (tart->sweet x citrus->tropical). Each flavor owns a zone; the <b>empty sweet-tropical corner is shaded as the gap</b>, with Guava dropped into it. Best for showing the white space as actual space.'},
+    {id:'C',title:'Overlap matrix',cap:'FIG · FLAVOR x FLAVOR OVERLAP',draw:ws_C,
+     edu:'A shaded grid of every pairwise overlap. The <b>Guava row stays pale</b> while the existing flavors overlap each other more. Rigorous and scales if the line grows, but less of a "wow" than the Venn.'},
+    {id:'D',title:'Net-new reach bars',cap:'FIG · NEW DRINKERS ADDED BY EACH FLAVOR',draw:ws_D,
+     edu:'Reframes whitespace as the bar that matters: <b>incremental category reach each flavor adds</b>. Guava adds the most net-new because it overlaps the others least. The most executive-direct version.'},
+  ],
+  caveat:'These two parts pull opposite directions, so keep them visually distinct. Here we <b>want small overlap</b> (Guava stands apart from the line); in Component 02 we <b>want large overlap</b> (Guava sits on top of competitors). Using the same Venn style for both with opposite "good" directions can confuse a skim, consider pairing a Venn here with bars there, or color the two intents differently.'
+},
+/* ---------- 02 STEAL-SHARE ---------- */
+{
+  id:'steal', num:'02', name:'Competitive steal-share',
+  agree:'Part two · take the volume',
+  question:'How much of the competition does Guava overlap, and whose drinkers does it convert?',
+  oneLine:'Once the gap is proven, the pitch turns aggressive: Guava should sit <b>directly on top of competitor drinkers</b>, especially tropical and fruit-forward seltzers, so it pulls volume off the shelf rather than only growing the category.',
+  map:'Illustrative: Guava overlaps <b>High Noon Cherry by 64%</b> and averages <b>~58% overlap</b> across the four nearest competitors.',
+  goal:{ic:'GOAL',t:'Maximize overlap with competitors. Maximize the consumers Guava can convert.'},
+  context:{
+    title:'The numbers behind these views',
+    sub:'Illustrative share of each competitor\'s drinkers that Guava is modeled to also appeal to (its steal-share). Higher overlap is better here, the opposite of Component 01.',
+    cols:['Competitor','Guava overlap','Their CSP'],
+    rows:[
+      ['High Noon Cherry',{t:'64%',acc:1},'53%'],
+      ['White Claw Mango',{t:'61%',acc:1},'44%'],
+      ['High Noon Pineapple','58%','47%'],
+      ['Truly Tropical','49%','41%'],
+      [{t:'Average steal-share',b:1},{t:'58%',acc:1},'—'],
+    ],
+    src:'Illustrative placeholder data for chart selection. Real Tastry overlap output to follow.'
+  },
+  options:[
+    {id:'A',title:'Steal-share Venn pair',cap:'FIG · GUAVA OVER HIGH NOON CHERRY',draw:st_A,
+     edu:'A big head-to-head Venn: Guava\'s circle <b>swallows most of High Noon Cherry\'s</b>, overlap shaded and labeled 64%. Mirrors Owen\'s "direct comparison" panel. Great as the hero of part two.'},
+    {id:'B',title:'Steal-share bars',cap:'FIG · % OF EACH RIVAL CONVERTED',draw:st_B,
+     edu:'One bar per competitor showing the <b>share of their drinkers Guava also appeals to</b>. Ranks the targets cleanly and fits four-plus rivals without clutter. The most scannable option.'},
+    {id:'C',title:'Source-of-volume donut',cap:'FIG · WHERE GUAVA VOLUME COMES FROM',draw:st_C,
+     edu:'Splits projected Guava volume into <b>stolen from each rival vs net-new to the category</b>. Answers the CFO question "is this just trading dollars?" by showing most volume is taken, not created.'},
+    {id:'D',title:'Scorecard overlap rows',cap:'FIG · CLOSEST COMPETITORS, OVERLAP %',draw:st_D,
+     edu:'The exact format from the Tastry Scorecard: a <b>two-circle glyph + CSP + overlap %</b> per competitor, stacked. Familiar to anyone who has seen a Scorecard, and packs a lot of rivals into a small space.'},
+  ],
+  caveat:'Be ready for the cannibalization question. If Guava overlaps competitors heavily (good) but also overlaps the -196 line (bad), executives will ask which it is. The <b>source-of-volume view (Option C) pre-empts this</b> by explicitly separating stolen volume, net-new, and any internal trade. Worth pairing C with whichever hero Venn you choose.'
+},
+/* ---------- 03 SEGMENTED APPEAL ---------- */
+{
+  id:'appeal', num:'03', name:'Segmented consumer appeal',
+  agree:'How many, and how much',
+  question:'How many consumers will rate Guava highly, and what does it add to the line\'s total reach?',
+  oneLine:'This is the WCI "segmented consumer appeal" idea: break Guava\'s audience into <b>Exceptional / Very Good / Appealing</b> tiers, then show the line\'s <b>cumulative reach with and without Guava</b> so the lift is unmistakable.',
+  map:'Illustrative: Guava is Appealing to <b>~47M</b> consumers; adding it lifts total line reach from <b>61% to 73%</b>.',
+  goal:{ic:'GOAL',t:'Show Guava\'s own appeal, and the incremental reach it adds to the whole line.'},
+  context:{
+    title:'The numbers behind these views',
+    sub:'Illustrative tier counts for Guava (modeled on the WCI Segmented Consumer Appeal donut) and the line\'s total category reach before and after adding Guava.',
+    cols:['Appeal tier','Guava consumers','Note'],
+    rows:[
+      ['Exceptional (93+ pts)',{t:'3.1M',acc:1},'top advocates'],
+      ['Very Good (88-92)','9.4M','repeat buyers'],
+      ['Appealing','47M','trial pool'],
+      [{t:'Line reach w/o Guava',b:1},'61%','of category'],
+      [{t:'Line reach w/ Guava',b:1},{t:'73%',acc:1},'+12 pts'],
+    ],
+    src:'Illustrative placeholder data for chart selection. Modeled on the WCI Segmented Consumer Appeal format.'
+  },
+  options:[
+    {id:'A',title:'Segmented appeal donut',cap:'FIG · GUAVA APPEAL BY TIER',draw:ap_A,
+     edu:'The WCI donut, restyled: three tiers from Appealing out to Exceptional, each with its <b>consumer count</b>. Familiar to anyone who has seen a WCI report and reads in one glance.'},
+    {id:'B',title:'Line reach, with vs without',cap:'FIG · TOTAL REACH +12 PTS',draw:ap_B,
+     edu:'Two stacked bars: the line\'s reach <b>without Guava vs with it</b>, the added slice in accent. The cleanest way to prove Guava grows the whole portfolio, not just itself.'},
+    {id:'C',title:'Incremental reach waterfall',cap:'FIG · WHERE THE +12 PTS COMES FROM',draw:ap_C,
+     edu:'A waterfall from the base line reach, <b>adding Guava\'s net-new and subtracting the small internal overlap</b> to land on the new total. Honest and detailed; best when someone wants the math.'},
+    {id:'D',title:'Appeal ladder with percentile',cap:'FIG · TIERS + 92ND PERCENTILE',draw:ap_D,
+     edu:'A vertical ladder of the tiers with cumulative <b>% of consumers</b> and Guava\'s <b>92nd-percentile</b> standing in its category called out. Adds the "how does this rank" context the donut leaves out.'},
+  ],
+  caveat:'Decide whether this component is about <b>Guava alone</b> or <b>the line\'s lift</b>; trying to do both in one chart gets muddy. A strong combination is the donut (Option A) for Guava\'s own appeal beside the with/without bars (Option B) for the portfolio lift, which is how the final one-pager would likely use them together.'
+},
+/* ---------- 04 NICHE vs MASS ---------- */
+{
+  id:'nichemass', num:'04', name:'Niche favorite vs mass appeal',
+  agree:'What kind of winner',
+  question:'Is Guava a niche favorite or a broad mass-appeal product, and where does the rest of the line sit?',
+  oneLine:'The likability-vs-reach view (your "Niche favorite versus Mass appeal" chart) tells executives <b>what kind of win</b> Guava is. Best case: it holds high likability across a wide slice of consumers, landing in <b>great mass appeal</b>.',
+  map:'Illustrative: Guava holds <b>~89% likability out to ~27%</b> of consumers, squarely in the mass-appeal zone.',
+  goal:{ic:'GOAL',t:'Place Guava in "great mass appeal": high likability sustained across many consumers.'},
+  context:{
+    title:'The numbers behind these views',
+    sub:'Illustrative likability-by-reach curve for Guava versus a niche line-mate, plus where each product lands on the niche->mass spectrum.',
+    cols:['Product','Peak likability','Holds across','Reads as'],
+    rows:[
+      [{t:'-196 Guava',b:1},{t:'92%',acc:1},'~27% of consumers','mass appeal'],
+      ['Double Lemon','99%','~7% of consumers','niche favorite'],
+      ['Peach','88%','~19% of consumers','broad'],
+      ['High Noon Cherry','84%','~24% of consumers','mass'],
+    ],
+    src:'Illustrative placeholder data for chart selection. Modeled on the Niche-vs-Mass likability chart.'
+  },
+  options:[
+    {id:'A',title:'Niche/mass quadrant curves',cap:'FIG · LIKABILITY x PERCENT OF CONSUMERS',draw:nm_A,
+     edu:'Your reference chart, rebuilt: likability (y) against percent of consumers (x), with <b>niche / mass / undesirable zones</b>. Guava\'s curve stays high and wide (mass); a niche line-mate drops off fast. Faithful to the example, minus the wine dots.'},
+    {id:'B',title:'Niche->mass positioning strip',cap:'FIG · WHERE EACH PRODUCT LANDS',draw:nm_B,
+     edu:'A single axis from niche favorite to mass favorite with <b>every product placed on it</b>, Guava highlighted in the mass zone. Simpler than the curves and great for showing the whole line at once.'},
+    {id:'C',title:'Cumulative appeal S-curve',cap:'FIG · TASTRY CATEGORY-SCORE CURVE',draw:nm_C,
+     edu:'The WCI "performance" S-curve: cumulative distribution with Guava\'s <b>category score called out above the market line</b>. Reads as "outperforms the category by X" rather than niche-vs-mass per se. Most premium-looking.'},
+    {id:'D',title:'Mass-appeal gauge',cap:'FIG · HOW BROAD IS THE APPEAL',draw:nm_D,
+     edu:'Strips it to one arc from niche to mass with Guava\'s needle near the mass end, plus the headline likability and reach. Best as a small tile when this is one idea among many on the page.'},
+  ],
+  caveat:'The original example plotted likability from <b>70% to 100%</b>, a zoomed axis that exaggerates differences. That is fine for impact but be aware a sharp-eyed exec may notice the truncated axis; the final version should either keep the same zoom for consistency or start at 0 and accept a flatter look. Your call on impact vs literalness.'
+},
+/* ---------- 05 INSIGHTS ---------- */
+{
+  id:'insights', num:'05', name:'Key insights & takeaways',
+  agree:'Tell them what to think',
+  question:'What are the three or four things an SGS exec must walk away believing?',
+  oneLine:'A standalone one-pager has to <b>do the thinking for the reader</b>. These callouts state the conclusion plainly so an executive does not have to derive it from the charts, the difference between a document that informs and one that persuades.',
+  map:'The recommendation in one line: <b>greenlight -196 Guava</b>, the largest open gap, highest steal-share, mass-appeal profile.',
+  goal:{ic:'GOAL',t:'State the verdict and the few supporting facts so the reader does not have to assemble them.'},
+  context:{
+    title:'The takeaways these views carry',
+    sub:'The handful of conclusions the one-pager should hand the reader directly. Wording is illustrative and will be tightened against real model output.',
+    cols:['#','Takeaway'],
+    rows:[
+      ['1','Guava fills the single largest gap in the -196 line.'],
+      ['2','It overlaps competitors heavily, ~58% average steal-share.'],
+      ['3','It barely overlaps the existing line, ~11%, so it is additive.'],
+      ['4','It reads as mass appeal, not a niche bet.'],
+    ],
+    src:'Illustrative placeholder copy for chart selection.'
+  },
+  options:[
+    {id:'A',title:'Numbered insight cards',cap:'FIG · THREE THINGS TO KNOW',draw:in_A,
+     edu:'Three or four <b>numbered cards</b>, each a short headline plus one line of support. Skimmable, flexible, and the most common one-pager pattern. Easy to slot beside the charts.'},
+    {id:'B',title:'Verdict banner',cap:'FIG · RECOMMENDATION + HERO METRIC',draw:in_B,
+     edu:'A single dark <b>recommendation strip</b>: the call ("Greenlight -196 Guava"), the one hero number, and the action. Designed backward from the decision, the most executive-forward option.'},
+    {id:'C',title:'Hero stat strip',cap:'FIG · FOUR NUMBERS THAT MATTER',draw:in_C,
+     edu:'A row of <b>four big numbers</b> with tiny labels: gap size, steal-share, line overlap, percentile. No prose, pure proof. Works as a top-of-page band that sets up everything below.'},
+    {id:'D',title:'"What it means / what to do"',cap:'FIG · INSIGHT -> ACTION',draw:in_D,
+     edu:'Two columns pairing each <b>insight with the action it implies</b>. Goes a step past takeaways into recommendation, which is what gets a meeting to a decision.'},
+  ],
+  caveat:'Insights should <b>repeat the charts\' conclusions in words</b>, not add new claims. If a takeaway is not visible in one of the figures above it, either add the figure or cut the takeaway, otherwise the exec has to take it on faith, which weakens a standalone document.'
+},
+/* ---------- 06 SUPPORTING ---------- */
+{
+  id:'supporting', num:'06', name:'Supporting components',
+  agree:'Extras you can add',
+  question:'What other proven pieces could strengthen the one-pager?',
+  oneLine:'These are additional components from your past one-pagers and the design system that could earn a spot if there is room. <b>Pick any you want included</b>; they are optional, not part of the core argument.',
+  map:'Optional add-ons: sensory profile, speed-to-market, affinity, headline CSP, competitive 2x2.',
+  goal:{ic:'OPTIONAL',t:'Select any of these to include alongside the five core components.'},
+  context:{
+    title:'Why these might earn a place',
+    sub:'Each of these has appeared on a Tastry one-pager or in the design system. They support the Guava story from a different angle.',
+    cols:['Component','What it adds'],
+    rows:[
+      ['Sensory profile bars','Makes Guava concrete: what it actually tastes like vs the category.'],
+      ['Speed-to-market strip','The 18-month-to-2-month story; why Tastry, not just why Guava.'],
+      ['Affinity panel','Who the Guava drinker is, the foods and occasions they love.'],
+      ['Headline CSP gauge','One trust number up top: the consumer appeal score.'],
+      ['Competitive 2x2','Positions Guava against rivals on two axes at once.'],
+    ],
+    src:'Illustrative placeholders, drawn from existing Tastry one-pager components.'
+  },
+  options:[
+    {id:'A',title:'Sensory / flavor profile bars',cap:'FIG · GUAVA vs CATEGORY RANGE',draw:sp_A,
+     edu:'The Scorecard profile bars: each basic taste element (sweetness, tartness, etc.) as <b>Guava\'s dot against the category range</b>. Grounds an abstract pitch in what the drink tastes like.'},
+    {id:'B',title:'Speed-to-market strip',cap:'FIG · 18 MONTHS -> 2 MONTHS',draw:sp_B,
+     edu:'The recurring <b>18mo -> 2mo</b> motif: how long this read would take by traditional testing vs with Tastry. Sells the method, not just the product, useful for a first-time client.'},
+    {id:'C',title:'Affinity panel',cap:'FIG · WHAT GUAVA FANS LOVE',draw:sp_C,
+     edu:'Owen\'s affinity idea: the <b>foods, drinks and occasions</b> the Guava drinker over-indexes on. Humanizes the target and helps marketing picture the buyer.'},
+    {id:'D',title:'Headline CSP gauge',cap:'FIG · CONSUMER APPEAL 71 / 100',draw:sp_D,
+     edu:'One <b>big trust number</b> as an arc: the share of category consumers who find Guava appealing, with percentile. A strong top-of-page anchor that frames everything else.'},
+    {id:'E',title:'Competitive 2x2 map',cap:'FIG · APPEAL x DISTINCTIVENESS',draw:sp_E,
+     edu:'A 2x2 (broad appeal x distinctiveness) with Guava <b>alone in the top-right</b> and rivals scattered. The classic "we are uniquely positioned" figure; persuasive if Guava really does sit apart.'},
+  ],
+  caveat:'A one-pager has finite room. Every supporting component you add competes with the five core ones for space and attention. Pick the <b>one or two that close a gap</b> an executive would otherwise ask about (most often: "what does it taste like?" and "why should I trust this number?"), rather than adding all of them.'
+},
+];
+
+/* ============================ Renderers: 01 Whitespace ============================ */
+function ws_A(s){
+  s.setAttribute('viewBox','0 0 440 270');
+  // existing line: overlapping cluster on left
+  const cl=[{cx:150,cy:120,r:62,col:LINE[0].col},{cx:188,cy:150,r:60,col:LINE[1].col},
+            {cx:210,cy:108,r:58,col:LINE[2].col},{cx:178,cy:178,r:52,col:LINE[3].col}];
+  cl.forEach(c=>vcirc(s,c.cx,c.cy,c.r,c.col,.18));
+  // guava: distinct, just clipping
+  vcirc(s,318,150,66,C.accent,.22);
+  // labels
+  T(s,150,120,'DBL LEMON',mono({'font-size':7.5,fill:LINE[0].col,'text-anchor':'middle'}));
+  T(s,214,96,'GRAPEFRUIT',mono({'font-size':7.5,fill:LINE[1].col,'text-anchor':'middle'}));
+  T(s,224,128,'PEACH',mono({'font-size':7.5,fill:LINE[2].col,'text-anchor':'middle'}));
+  T(s,168,196,'KIWI',mono({'font-size':7.5,fill:LINE[3].col,'text-anchor':'middle'}));
+  T(s,330,150,'GUAVA',mono({'font-size':11,fill:C.accent,'text-anchor':'middle','font-weight':500}));
+  // overlap callout
+  add(s,'line',{x1:262,y1:150,x2:240,y2:150,stroke:C.accent,'stroke-width':1});
+  add(s,'circle',{cx:262,cy:150,r:2.4,fill:C.accent});
+  T(s,250,236,'Overlap with line: ~11%',Object.assign(fr({'font-size':12.5,'font-style':'italic',fill:C.accent,'text-anchor':'middle'})));
+  T(s,318,236,'',{});
+  add(s,'rect',{x:300,y:62,width:'',height:''});
+  T(s,318,72,'+18 PTS NEW REACH',mono({'font-size':8,fill:C.accent,'text-anchor':'middle','letter-spacing':'.8'}));
+  T(s,220,258,'GUAVA OPENS SPACE THE LINE DOES NOT COVER',mono({'font-size':7.5,fill:C.muted2,'text-anchor':'middle'}));
+}
+function ws_B(s){
+  s.setAttribute('viewBox','0 0 440 270');
+  const x0=58,x1=410,y0=30,y1=200;
+  const X=v=>x0+v*(x1-x0), Y=v=>y1-v*(y1-y0);
+  // gap shading (sweet-tropical corner)
+  add(s,'rect',{x:X(.58),y:Y(1),width:X(1)-X(.58),height:Y(.58)-Y(1),fill:C.accent,opacity:.07});
+  add(s,'rect',{x:x0,y:y0,width:x1-x0,height:y1-y0,fill:'none',stroke:C.ink,'stroke-opacity':.18});
+  // grid
+  [.25,.5,.75].forEach(v=>{add(s,'line',{x1:X(v),y1:y0,x2:X(v),y2:y1,stroke:C.ink,opacity:.05});
+    add(s,'line',{x1:x0,y1:Y(v),x2:x1,y2:Y(v),stroke:C.ink,opacity:.05});});
+  LINE.forEach(p=>{add(s,'circle',{cx:X(p.x),cy:Y(p.y),r:9,fill:p.col,'fill-opacity':.85});
+    T(s,X(p.x),Y(p.y)-13,p.n.toUpperCase(),mono({'font-size':7,fill:C.muted,'text-anchor':'middle'}));});
+  // guava
+  add(s,'circle',{cx:X(GUAVA.x),cy:Y(GUAVA.y),r:13,fill:C.accent,'fill-opacity':.9});
+  add(s,'circle',{cx:X(GUAVA.x),cy:Y(GUAVA.y),r:21,fill:'none',stroke:C.accent,'stroke-dasharray':'3 3','stroke-opacity':.6});
+  T(s,X(GUAVA.x),Y(GUAVA.y)-26,'GUAVA',mono({'font-size':9,fill:C.accent,'text-anchor':'middle','font-weight':500}));
+  T(s,X(.79),Y(.5),'OPEN GAP',Object.assign(fr({'font-size':12,'font-style':'italic',fill:C.accent,'text-anchor':'middle'})));
+  // axes
+  T(s,x0,y1+16,'TART',mono({'font-size':8})); T(s,x1,y1+16,'SWEET',mono({'font-size':8,'text-anchor':'end'}));
+  T(s,x0-8,y1,'CITRUS',mono({'font-size':8,'text-anchor':'end'})); T(s,x0-8,y0+6,'TROPICAL',mono({'font-size':8,'text-anchor':'end'}));
+  T(s,(x0+x1)/2,y1+30,'PALATE SPACE · EACH FLAVOR OWNS A ZONE',mono({'font-size':7.5,fill:C.muted2,'text-anchor':'middle'}));
+}
+function ws_C(s){
+  s.setAttribute('viewBox','0 0 440 250');
+  const items=['Guava','D.Lemon','Grapefr','Peach','Kiwi'];
+  const M=[ //symmetric overlap %
+    [100,6,9,14,15],
+    [6,100,41,18,12],
+    [9,41,100,22,16],
+    [14,18,22,100,34],
+    [15,12,16,34,100]];
+  const ox=104,oy=44,cell=58;
+  items.forEach((c,i)=>{T(s,ox+i*cell+cell/2,oy-10,c.toUpperCase(),mono({'font-size':7.5,fill:C.muted,'text-anchor':'middle'}));
+    T(s,ox-10,oy+i*cell+cell/2+3,c.toUpperCase(),mono({'font-size':7.5,fill:i===0?C.accent:C.muted,'text-anchor':'end'}));});
+  for(let r=0;r<5;r++)for(let cc=0;cc<5;cc++){
+    const x=ox+cc*cell,y=oy+r*cell,v=M[r][cc];const diag=r===cc;
+    const op=diag?.04:(v/70)*0.85+.04;const isG=(r===0||cc===0)&&!diag;
+    add(s,'rect',{x:x+1,y:y+1,width:cell-2,height:cell-2,fill:diag?C.ink:(isG?C.accent:C.muted),opacity:diag?.04:op,stroke:C.line,rx:2});
+    if(!diag)T(s,x+cell/2,y+cell/2+3,v+'%',mono({'font-size':9.5,'text-anchor':'middle',fill:op>.45?C.paper:C.ink}));
+    else T(s,x+cell/2,y+cell/2+3,'—',mono({'font-size':9,'text-anchor':'middle',fill:C.muted2}));
+  }
+  T(s,ox,oy+5*cell+20,'GUAVA ROW STAYS PALE = LOW OVERLAP WITH THE LINE',mono({'font-size':7.5,fill:C.accent}));
+}
+function ws_D(s){
+  s.setAttribute('viewBox','0 0 440 250');
+  const rows=[{n:'-196 Guava',v:18,acc:1},{n:'Kiwi',v:9},{n:'Peach',v:8},{n:'Grapefruit',v:5},{n:'Double Lemon',v:4}];
+  const x0=120,x1=410,vmax=20;const X=v=>x0+(v/vmax)*(x1-x0);
+  [0,5,10,15,20].forEach(v=>{add(s,'line',{x1:X(v),y1:30,x2:X(v),y2:200,stroke:C.ink,opacity:.06});
+    T(s,X(v),216,'+'+v,mono({'text-anchor':'middle'}));});
+  rows.forEach((r,i)=>{const y=46+i*32;
+    add(s,'rect',{x:x0,y:y-11,width:X(r.v)-x0,height:22,fill:r.acc?C.accent:C.muted,opacity:r.acc?1:.4,rx:2});
+    T(s,114,y+4,r.n,{'font-family':'Inter','font-size':11.5,fill:r.acc?C.accent:C.ink,'text-anchor':'end','font-weight':r.acc?600:400});
+    T(s,X(r.v)+7,y+4,'+'+r.v+' pts',mono({'font-size':10,fill:r.acc?C.accent:C.muted}));});
+  T(s,x0,234,'NET-NEW CATEGORY REACH ADDED (PTS) · MORE IS BETTER',mono({'font-size':7.5,fill:C.muted2}));
+}
+
+/* ============================ Renderers: 02 Steal-share ============================ */
+function st_A(s){
+  s.setAttribute('viewBox','0 0 440 260');
+  // High Noon Cherry circle (right, smaller-ish), Guava (left, large) heavily overlapping
+  vcirc(s,250,135,92,C.muted,.16);
+  vcirc(s,196,135,104,C.accent,.2);
+  // overlap label
+  T(s,150,135,'GUAVA',mono({'font-size':12,fill:C.accent,'text-anchor':'middle','font-weight':500}));
+  T(s,150,152,'CSP 71',mono({'font-size':8,fill:C.accent,'text-anchor':'middle'}));
+  T(s,300,135,'HIGH NOON',mono({'font-size':9,fill:C.muted,'text-anchor':'middle'}));
+  T(s,300,148,'CHERRY',mono({'font-size':9,fill:C.muted,'text-anchor':'middle'}));
+  T(s,300,162,'CSP 53',mono({'font-size':8,fill:C.muted,'text-anchor':'middle'}));
+  // overlap region marker
+  add(s,'circle',{cx:236,cy:135,r:2.6,fill:C.accent});
+  add(s,'line',{x1:236,y1:135,x2:236,y2:60,stroke:C.accent,'stroke-width':1,'stroke-dasharray':'3 2'});
+  T(s,236,50,'64% OVERLAP',mono({'font-size':10,fill:C.accent,'text-anchor':'middle','font-weight':500}));
+  T(s,220,244,'GUAVA CAPTURES 64% OF HIGH NOON CHERRY DRINKERS',mono({'font-size':8,fill:C.muted2,'text-anchor':'middle'}));
+}
+function st_B(s){
+  s.setAttribute('viewBox','0 0 440 250');
+  const x0=140,x1=410,vmax=80;const X=v=>x0+(v/vmax)*(x1-x0);
+  [0,20,40,60,80].forEach(v=>{add(s,'line',{x1:X(v),y1:28,x2:X(v),y2:198,stroke:C.ink,opacity:.06});
+    T(s,X(v),214,v+'%',mono({'text-anchor':'middle'}));});
+  const sorted=COMPET.slice().sort((a,b)=>b.overlap-a.overlap);
+  sorted.forEach((c,i)=>{const y=46+i*38;const acc=c.n==='High Noon Cherry';
+    add(s,'rect',{x:x0,y:y-12,width:X(c.overlap)-x0,height:24,fill:acc?C.accent:C.muted,opacity:acc?1:.45,rx:2});
+    T(s,134,y+4,c.n,{'font-family':'Inter','font-size':11,fill:C.ink,'text-anchor':'end'});
+    T(s,X(c.overlap)+7,y+4,c.overlap+'%',mono({'font-size':10,fill:acc?C.accent:C.muted}));});
+  add(s,'line',{x1:X(58),y1:28,x2:X(58),y2:198,stroke:C.accent,'stroke-dasharray':'4 3','stroke-opacity':.7});
+  T(s,X(58),24,'AVG 58%',mono({'font-size':8,fill:C.accent,'text-anchor':'middle'}));
+  T(s,x0,232,'SHARE OF EACH RIVAL\'S DRINKERS GUAVA ALSO APPEALS TO',mono({'font-size':7.5,fill:C.muted2}));
+}
+function st_C(s){
+  s.setAttribute('viewBox','0 0 440 250');
+  const cx=140,cy=128,r=84,rin=46;
+  const segs=[{n:'High Noon Cherry',v:26,col:C.accent},{n:'White Claw Mango',v:21,col:C.accent2},
+    {n:'High Noon Pineapple',v:18,col:C.accentB},{n:'Truly Tropical',v:13,col:C.tint},{n:'Net-new to category',v:22,col:C.green}];
+  let a=0;segs.forEach(g=>{const a1=a+g.v/100*360;
+    const[x0,y0]=pol(cx,cy,r,a),[x1,y1]=pol(cx,cy,r,a1);const[xi0,yi0]=pol(cx,cy,rin,a1),[xi1,yi1]=pol(cx,cy,rin,a);
+    const large=(g.v/100*360)>180?1:0;
+    add(s,'path',{d:`M${x0} ${y0} A${r} ${r} 0 ${large} 1 ${x1} ${y1} L${xi0} ${yi0} A${rin} ${rin} 0 ${large} 0 ${xi1} ${yi1} Z`,
+      fill:g.col,'fill-opacity':g.n.startsWith('Net')?.5:.82,stroke:C.surface,'stroke-width':1.5});
+    a=a1;});
+  T(s,cx,cy-4,'78%',Object.assign(fr({'font-size':22,fill:C.accent,'text-anchor':'middle'})));
+  T(s,cx,cy+12,'STOLEN',mono({'font-size':7.5,fill:C.muted,'text-anchor':'middle'}));
+  // legend
+  const lx=252;segs.forEach((g,i)=>{const y=52+i*30;
+    add(s,'rect',{x:lx,y:y-9,width:11,height:11,rx:2,fill:g.col,'fill-opacity':g.n.startsWith('Net')?.5:.82});
+    T(s,lx+18,y,g.n,{'font-family':'Inter','font-size':11,fill:C.ink});
+    T(s,422,y,g.v+'%',mono({'font-size':10,fill:C.muted,'text-anchor':'end'}));});
+  T(s,cx,cy+r+24,'PROJECTED GUAVA VOLUME BY SOURCE',mono({'font-size':7.5,fill:C.muted2,'text-anchor':'middle'}));
+}
+function st_D(s){
+  s.setAttribute('viewBox','0 0 440 250');
+  const rows=[{n:'High Noon Cherry',csp:53,ov:64},{n:'White Claw Mango',csp:44,ov:61},
+    {n:'High Noon Pineapple',csp:47,ov:58},{n:'Truly Tropical',csp:41,ov:49}];
+  rows.forEach((r,i)=>{const y=34+i*54;
+    // two-circle glyph
+    const gx=40;vcirc(s,gx,y,17,C.accent,.32);vcirc(s,gx+18,y,15,C.muted,.32);
+    T(s,82,y-4,r.n,{'font-family':'Inter','font-size':12.5,fill:C.ink,'font-weight':500});
+    T(s,82,y+13,'CSP '+r.csp,mono({'font-size':9,fill:C.muted}));
+    // overlap pill
+    add(s,'rect',{x:330,y:y-13,width:90,height:26,rx:13,fill:C.accent,'fill-opacity':.1,stroke:C.accent,'stroke-opacity':.4});
+    T(s,375,y+4,r.ov+'% overlap',mono({'font-size':10,fill:C.accent,'text-anchor':'middle','font-weight':500}));
+    if(i<rows.length-1)add(s,'line',{x1:24,y1:y+27,x2:420,y2:y+27,stroke:C.line});});
+  T(s,24,246,'SCORECARD FORMAT · GREEN = GUAVA, GREY = COMPETITOR',mono({'font-size':7.5,fill:C.muted2}));
+}
+
+/* ============================ Renderers: 03 Segmented appeal ============================ */
+function ap_A(s){
+  s.setAttribute('viewBox','0 0 440 250');
+  const cx=140,cy=124,r=82,w=30;
+  // tiers as concentric-ish donut segments (proportional to consumer pool, illustrative)
+  const segs=[{n:'Appealing',v:79,col:C.tint,sub:'47M'},{n:'Very Good',v:16,col:C.accentB,sub:'9.4M'},{n:'Exceptional',v:5,col:C.accent,sub:'3.1M'}];
+  let a=0;segs.forEach(g=>{const a1=a+g.v/100*359.9;
+    add(s,'path',{d:arcPath(cx,cy,r,a,a1),fill:'none',stroke:g.col,'stroke-width':w});a=a1;});
+  T(s,cx,cy-3,'59M',Object.assign(fr({'font-size':21,fill:C.ink,'text-anchor':'middle'})));
+  T(s,cx,cy+13,'WILL ENJOY',mono({'font-size':7.5,fill:C.muted,'text-anchor':'middle'}));
+  const lx=258;segs.slice().reverse().forEach((g,i)=>{const y=70+i*40;
+    add(s,'rect',{x:lx,y:y-10,width:12,height:12,rx:2,fill:g.col});
+    T(s,lx+19,y-1,g.n,{'font-family':'Inter','font-size':12,fill:C.ink,'font-weight':500});
+    T(s,lx+19,y+13,g.sub+' consumers',mono({'font-size':9,fill:C.muted}));});
+  T(s,cx,cy+r+22,'GUAVA APPEAL BY TIER (ILLUSTRATIVE)',mono({'font-size':7.5,fill:C.muted2,'text-anchor':'middle'}));
+}
+function ap_B(s){
+  s.setAttribute('viewBox','0 0 440 250');
+  const y0=40,y1=190,x={a:120,b:280},bw=86,vmax=80;
+  const Y=v=>y1-(v/vmax)*(y1-y0);
+  [0,20,40,60,80].forEach(v=>{add(s,'line',{x1:70,y1:Y(v),x2:390,y2:Y(v),stroke:C.ink,opacity:.06});
+    T(s,62,Y(v)+3,v+'%',mono({'text-anchor':'end'}));});
+  // without
+  add(s,'rect',{x:x.a,y:Y(61),width:bw,height:y1-Y(61),fill:C.muted,opacity:.4});
+  T(s,x.a+bw/2,Y(61)-8,'61%',Object.assign(fr({'font-size':15,fill:C.muted,'text-anchor':'middle'})));
+  T(s,x.a+bw/2,y1+16,'WITHOUT GUAVA',mono({'font-size':8,fill:C.muted,'text-anchor':'middle'}));
+  // with: base + accent increment
+  add(s,'rect',{x:x.b,y:Y(61),width:bw,height:y1-Y(61),fill:C.muted,opacity:.4});
+  add(s,'rect',{x:x.b,y:Y(73),width:bw,height:Y(61)-Y(73),fill:C.accent});
+  T(s,x.b+bw/2,Y(73)-8,'73%',Object.assign(fr({'font-size':15,fill:C.accent,'text-anchor':'middle'})));
+  T(s,x.b+bw/2,y1+16,'WITH GUAVA',mono({'font-size':8,fill:C.accent,'text-anchor':'middle'}));
+  // delta bracket
+  add(s,'line',{x1:x.b+bw+8,y1:Y(73),x2:x.b+bw+8,y2:Y(61),stroke:C.accent,'stroke-width':1});
+  T(s,x.b+bw+13,Y(67)+3,'+12 PTS',mono({'font-size':9,fill:C.accent}));
+  T(s,70,232,'TOTAL -196 CATEGORY REACH, LINE WITH vs WITHOUT GUAVA',mono({'font-size':7.5,fill:C.muted2}));
+}
+function ap_C(s){
+  s.setAttribute('viewBox','0 0 440 250');
+  const y0=36,y1=185,x0=64,x1=408,vmax=80;
+  const Y=v=>y1-(v/vmax)*(y1-y0);
+  [0,20,40,60,80].forEach(v=>{add(s,'line',{x1:x0,y1:Y(v),x2:x1,y2:Y(v),stroke:C.ink,opacity:.06});
+    T(s,x0-8,Y(v)+3,v+'%',mono({'text-anchor':'end'}));});
+  // waterfall: base 61, +14 new, -2 overlap, =73
+  const bars=[{lab:'Line base',y0:0,y1:61,col:C.muted,op:.4,t:'61%'},
+    {lab:'+ Guava new',y0:61,y1:75,col:C.accent,op:1,t:'+14'},
+    {lab:'- internal',y0:73,y1:75,col:C.ink,op:.5,t:'-2'},
+    {lab:'New total',y0:0,y1:73,col:C.accent,op:.5,t:'73%'}];
+  const bw=58,gap=24;let x=84;
+  bars.forEach((b,i)=>{const top=Y(b.y1),h=Y(b.y0)-Y(b.y1);
+    add(s,'rect',{x,y:top,width:bw,height:Math.max(2,h),fill:b.col,'fill-opacity':b.op,rx:1});
+    T(s,x+bw/2,top-6,b.t,mono({'font-size':9.5,fill:b.col===C.muted?C.muted:C.accent,'text-anchor':'middle'}));
+    T(s,x+bw/2,y1+15,b.lab.toUpperCase(),mono({'font-size':7,fill:C.muted2,'text-anchor':'middle'}));
+    if(i<bars.length-1)add(s,'line',{x1:x+bw,y1:Y(b.y1),x2:x+bw+gap,y2:Y(b.y1),stroke:C.ink,'stroke-opacity':.25,'stroke-dasharray':'2 2'});
+    x+=bw+gap;});
+  T(s,x0,232,'HOW GUAVA LIFTS LINE REACH FROM 61% TO 73%',mono({'font-size':7.5,fill:C.muted2}));
+}
+function ap_D(s){
+  s.setAttribute('viewBox','0 0 440 250');
+  const tiers=[{n:'Exceptional',c:'5%',col:C.accent},{n:'Very Good',c:'21%',col:C.accentB},{n:'Appealing',c:'68%',col:C.tint}];
+  const x0=70,bw=150;let y=44;
+  tiers.forEach((t,i)=>{add(s,'rect',{x:x0,y,width:bw,height:40,fill:t.col,'fill-opacity':i===2?.5:.85,rx:4});
+    T(s,x0+14,y+18,t.n,{'font-family':'Inter','font-size':12.5,fill:i===2?C.ink:C.paper,'font-weight':500});
+    T(s,x0+14,y+33,'cumulative '+t.c+' of consumers',mono({'font-size':8,fill:i===2?C.muted:'rgba(244,240,234,.85)'}));
+    y+=48;});
+  // percentile callout
+  const px=270;
+  ring(s,px+70,118,52,16,.92,C.accent,.1);
+  T(s,px+70,112,'92nd',Object.assign(fr({'font-size':20,fill:C.accent,'text-anchor':'middle'})));
+  T(s,px+70,130,'PERCENTILE',mono({'font-size':7.5,fill:C.muted,'text-anchor':'middle'}));
+  T(s,px+70,196,'GUAVA vs CATEGORY',mono({'font-size':8,fill:C.muted2,'text-anchor':'middle'}));
+  T(s,x0,232,'APPEAL TIERS (CUMULATIVE) + WHERE GUAVA RANKS',mono({'font-size':7.5,fill:C.muted2}));
+}
+
+/* ============================ Renderers: 04 Niche vs Mass ============================ */
+function nm_A(s){
+  s.setAttribute('viewBox','0 0 440 270');
+  const x0=58,x1=410,y0=28,y1=205;
+  // y: likability 70-100, x: 0-30%
+  const X=v=>x0+(v/30)*(x1-x0), Y=v=>y1-((v-70)/30)*(y1-y0);
+  add(s,'rect',{x:x0,y:y0,width:x1-x0,height:y1-y0,fill:C.paper2,opacity:.5});
+  // diagonal zone dividers
+  add(s,'line',{x1:x0,y1:y0,x2:x1,y2:y1,stroke:C.ink,'stroke-opacity':.12});
+  add(s,'line',{x1:x1,y1:y0,x2:x0,y2:y1,stroke:C.ink,'stroke-opacity':.12});
+  T(s,150,72,'NICHE',Object.assign(fr({'font-size':13,'font-style':'italic',fill:C.muted2,'text-anchor':'middle'})));
+  T(s,150,88,'FAVORITES',mono({'font-size':7.5,fill:C.muted2,'text-anchor':'middle'}));
+  T(s,332,118,'GREAT MASS',Object.assign(fr({'font-size':13,'font-style':'italic',fill:C.muted2,'text-anchor':'middle'})));
+  T(s,332,134,'APPEAL',mono({'font-size':7.5,fill:C.muted2,'text-anchor':'middle'}));
+  T(s,150,180,'UNDESIRABLE',mono({'font-size':7.5,fill:C.muted2,'text-anchor':'middle'}));
+  // axes ticks
+  [70,80,90,100].forEach(v=>T(s,x0-8,Y(v)+3,v+'%',mono({'text-anchor':'end'})));
+  [0,10,20,30].forEach(v=>T(s,X(v),y1+16,v+'%',mono({'text-anchor':'middle'})));
+  // niche curve (Double Lemon) - drops fast
+  let nd='';[[1,99],[3,99],[5,96],[7,88],[10,80],[14,74],[18,71],[22,70.5]].forEach((p,i)=>{nd+=(i?'L':'M')+X(p[0])+' '+Y(p[1])+' ';});
+  add(s,'path',{d:nd,fill:'none',stroke:C.muted,'stroke-width':2,'stroke-opacity':.55});
+  T(s,X(15),Y(76),'Double Lemon',fr({'font-size':11,fill:C.muted}));
+  // guava curve - stays high & wide
+  let gd='';[[1,92],[5,92],[10,91],[15,90],[20,89],[24,87],[27,84],[29,80]].forEach((p,i)=>{gd+=(i?'L':'M')+X(p[0])+' '+Y(p[1])+' ';});
+  add(s,'path',{d:gd,fill:'none',stroke:C.accent,'stroke-width':2.4});
+  add(s,'circle',{cx:X(24),cy:Y(87),r:3.4,fill:C.accent});
+  T(s,X(24)+8,Y(87)-2,'-196 Guava',Object.assign(fr({'font-size':12.5,fill:C.accent})));
+  T(s,12,(y0+y1)/2,'LIKABILITY',Object.assign(mono({'font-size':8,fill:C.muted,'text-anchor':'middle'}),{transform:`rotate(-90 12 ${(y0+y1)/2})`}));
+  T(s,(x0+x1)/2,y1+30,'PERCENT OF CONSUMERS',mono({'font-size':8,fill:C.muted,'text-anchor':'middle'}));
+}
+function nm_B(s){
+  s.setAttribute('viewBox','0 0 440 220');
+  const x0=70,x1=400,y=120;
+  add(s,'line',{x1:x0,y1:y,x2:x1,y2:y,stroke:C.ink,'stroke-opacity':.25});
+  // zone captions sit above the ends so they never collide with product labels
+  T(s,x0,y-44,'NICHE FAVORITE',mono({'font-size':8,fill:C.muted2}));
+  T(s,x1,y-44,'MASS FAVORITE',mono({'font-size':8,fill:C.accent,'text-anchor':'end'}));
+  const pts=[{n:'Double Lemon',v:.1,up:1},{n:'Grapefruit',v:.28,up:0},{n:'Kiwi',v:.45,up:1},{n:'Peach',v:.61,up:0},{n:'High Noon Cherry',v:.75,up:1},{n:'-196 Guava',v:.9,up:0,acc:1}];
+  const X=v=>x0+v*(x1-x0);
+  pts.forEach(p=>{const up=p.up;
+    add(s,'circle',{cx:X(p.v),cy:y,r:p.acc?8:5.5,fill:p.acc?C.accent:C.muted,'fill-opacity':p.acc?1:.5});
+    add(s,'line',{x1:X(p.v),y1:up?y-9:y+9,x2:X(p.v),y2:up?y-13:y+13,stroke:C.muted,'stroke-opacity':.4});
+    T(s,X(p.v),up?y-20:y+28,p.n,fr({'font-size':p.acc?12:10.5,fill:p.acc?C.accent:C.muted,'text-anchor':'middle','font-weight':p.acc?500:400}));});
+  T(s,(x0+x1)/2,200,'EVERY PRODUCT ON THE NICHE -> MASS SPECTRUM',mono({'font-size':7.5,fill:C.muted2,'text-anchor':'middle'}));
+}
+function nm_C(s){
+  s.setAttribute('viewBox','0 0 440 250');
+  const x0=58,x1=406,y0=30,y1=190;
+  const X=v=>x0+v*(x1-x0), Y=v=>y1-(v/200)*(y1-y0);
+  // performance zones
+  [['POOR',0,70,'#d8cfc0'],['GOOD',70,110,'#cdd6c2'],['GREAT',110,160,'#c2cdbb'],['EXCELLENT',160,200,'#b6c7ad']].forEach(z=>{
+    add(s,'rect',{x:x0,y:Y(z[2]),width:x1-x0,height:Y(z[1])-Y(z[2]),fill:z[3],opacity:.35});
+    T(s,x0+5,Y(z[2])+12,z[0],mono({'font-size':7,fill:C.muted2}));});
+  [0,50,100,150,200].forEach(v=>T(s,x0-8,Y(v)+3,v,mono({'text-anchor':'end'})));
+  // market avg line
+  add(s,'line',{x1:x0,y1:Y(100),x2:x1,y2:Y(100),stroke:C.ink,'stroke-dasharray':'4 3','stroke-opacity':.35});
+  T(s,x1,Y(100)-5,'CATEGORY AVG (100)',mono({'font-size':7.5,fill:C.muted,'text-anchor':'end'}));
+  // S curve
+  let d='';for(let i=0;i<=40;i++){const t=i/40;const cum=t;const val=200/(1+Math.exp(-9*(t-.55)));d+=(i?'L':'M')+X(cum)+' '+Y(val)+' ';}
+  add(s,'path',{d,fill:'none',stroke:C.ink,'stroke-width':2,'stroke-opacity':.7});
+  // guava callout point
+  const gx=X(.72),gy=Y(150);add(s,'circle',{cx:gx,cy:gy,r:4.5,fill:C.accent});
+  add(s,'rect',{x:gx-44,y:gy-40,width:88,height:26,rx:5,fill:C.surface,stroke:C.accent,'stroke-opacity':.5});
+  T(s,gx,gy-27,'GUAVA',mono({'font-size':8,fill:C.accent,'text-anchor':'middle'}));
+  T(s,gx,gy-18,'TCS 143',Object.assign(fr({'font-size':11,fill:C.accent,'text-anchor':'middle'})));
+  T(s,gx+52,gy+4,'+43% vs market',mono({'font-size':8,fill:C.accent}));
+  T(s,(x0+x1)/2,y1+26,'CUMULATIVE DISTRIBUTION',mono({'font-size':8,fill:C.muted,'text-anchor':'middle'}));
+  T(s,(x0+x1)/2,y1+40,'WCI-STYLE CATEGORY-SCORE CURVE',mono({'font-size':7,fill:C.muted2,'text-anchor':'middle'}));
+}
+function nm_D(s){
+  s.setAttribute('viewBox','0 0 440 230');
+  const cx=220,cy=180,r=120;
+  add(s,'path',{d:arcPath(cx,cy,r,-90,90),fill:'none',stroke:C.ink,'stroke-opacity':.12,'stroke-width':16});
+  // colored toward mass
+  add(s,'path',{d:arcPath(cx,cy,r,18,90),fill:'none',stroke:C.accent,'stroke-opacity':.85,'stroke-width':16});
+  // needle near mass end (~72 deg)
+  const[nx,ny]=pol(cx,cy,r-26,68);add(s,'line',{x1:cx,y1:cy,x2:nx,y2:ny,stroke:C.ink,'stroke-width':2.5});
+  add(s,'circle',{cx,cy,r:5,fill:C.ink});
+  T(s,cx-r,cy+22,'NICHE',mono({'font-size':8,fill:C.muted2,'text-anchor':'middle'}));
+  T(s,cx+r,cy+22,'MASS',mono({'font-size':8,fill:C.accent,'text-anchor':'middle'}));
+  T(s,cx,cy-44,'MASS APPEAL',Object.assign(fr({'font-size':17,fill:C.accent,'text-anchor':'middle'})));
+  T(s,cx,cy-24,'92% peak likability · holds to 27% of consumers',mono({'font-size':8.5,fill:C.muted,'text-anchor':'middle'}));
+  T(s,cx,cy+46,'HOW BROAD IS GUAVA\'S APPEAL',mono({'font-size':7.5,fill:C.muted2,'text-anchor':'middle'}));
+}
+
+/* ============================ Renderers: 05 Insights ============================ */
+function in_A(s){
+  s.setAttribute('viewBox','0 0 440 250');
+  const cards=[{n:'1',h:'Fills the gap',t:'Lowest overlap with the line, ~11%.'},
+    {n:'2',h:'Steals volume',t:'~58% avg overlap with rivals.'},
+    {n:'3',h:'Broad appeal',t:'Holds 89% likability to 27% reach.'}];
+  cards.forEach((c,i)=>{const x=18+i*138;
+    add(s,'rect',{x,y:40,width:124,height:160,rx:10,fill:C.surface,stroke:C.line});
+    add(s,'circle',{cx:x+24,cy:68,r:14,fill:C.accent,'fill-opacity':.12,stroke:C.accent,'stroke-opacity':.4});
+    T(s,x+24,x?72:72,c.n,Object.assign(fr({'font-size':15,fill:C.accent,'text-anchor':'middle'})));
+    T(s,x+16,108,c.h,{'font-family':'Inter','font-size':12.5,fill:C.ink,'font-weight':600});
+    wrapText(s,x+16,128,c.t,108,{'font-family':'Inter','font-size':11,fill:C.muted},14);});
+  T(s,18,228,'THREE NUMBERED INSIGHT CARDS',mono({'font-size':7.5,fill:C.muted2}));
+}
+function in_B(s){
+  s.setAttribute('viewBox','0 0 440 250');
+  add(s,'rect',{x:18,y:48,width:404,height:150,rx:12,fill:C.ink});
+  T(s,40,82,'RECOMMENDATION',mono({'font-size':9,fill:C.accentB,'letter-spacing':'1'}));
+  T(s,40,116,'Greenlight -196 Guava',Object.assign(fr({'font-size':22,fill:C.paper})));
+  T(s,40,142,'The largest open gap, highest steal-share, mass-appeal profile.',{'font-family':'Inter','font-size':12,fill:'#cfc7ba'});
+  // hero metric block
+  add(s,'line',{x1:300,y1:66,x2:300,y2:180,stroke:'rgba(244,240,234,.18)'});
+  T(s,362,104,'71',Object.assign(fr({'font-size':42,fill:C.accentB,'text-anchor':'middle'})));
+  T(s,362,124,'CSP / 100',mono({'font-size':8,fill:'#cfc7ba','text-anchor':'middle'}));
+  T(s,362,160,'92ND PCTILE',mono({'font-size':8,fill:C.paper,'text-anchor':'middle'}));
+  T(s,18,228,'DARK VERDICT BANNER · DESIGNED FROM THE DECISION',mono({'font-size':7.5,fill:C.muted2}));
+}
+function in_C(s){
+  s.setAttribute('viewBox','0 0 440 230');
+  const stats=[{v:'#1',l:'BIGGEST GAP IN LINE'},{v:'58%',l:'AVG STEAL-SHARE'},{v:'11%',l:'OVERLAP W/ LINE'},{v:'92nd',l:'PERCENTILE'}];
+  stats.forEach((st,i)=>{const x=18+i*102;
+    add(s,'rect',{x,y:60,width:96,height:108,rx:8,fill:C.surface,stroke:C.line});
+    T(s,x+48,116,st.v,Object.assign(fr({'font-size':30,fill:C.accent,'text-anchor':'middle'})));
+    wrapText(s,x+48,142,st.l,84,mono({'font-size':8,fill:C.muted,'text-anchor':'middle'}),11);});
+  T(s,18,200,'HERO STAT STRIP · FOUR NUMBERS, NO PROSE',mono({'font-size':7.5,fill:C.muted2}));
+}
+function in_D(s){
+  s.setAttribute('viewBox','0 0 440 250');
+  const rows=[['Biggest open gap in the line','Launch Guava first, ahead of other extensions'],
+    ['Heavy competitor overlap','Target High Noon & tropical seltzer drinkers'],
+    ['Broad mass appeal','Plan national, not regional, distribution']];
+  T(s,30,40,'WHAT WE SEE',mono({'font-size':9,fill:C.accent}));
+  T(s,250,40,'WHAT TO DO',mono({'font-size':9,fill:C.accent}));
+  rows.forEach((r,i)=>{const y=70+i*52;
+    add(s,'circle',{cx:30,cy:y-4,r:3,fill:C.accent});
+    wrapText(s,42,y,r[0],180,{'font-family':'Inter','font-size':12,fill:C.ink},15);
+    T(s,224,y,'->',mono({'font-size':12,fill:C.muted2}));
+    wrapText(s,250,y,r[1],170,{'font-family':'Inter','font-size':12,fill:C.muted},15);
+    if(i<rows.length-1)add(s,'line',{x1:30,y1:y+22,x2:410,y2:y+22,stroke:C.line});});
+  T(s,30,238,'INSIGHT PAIRED WITH THE ACTION IT IMPLIES',mono({'font-size':7.5,fill:C.muted2}));
+}
+
+/* ============================ Renderers: 06 Supporting ============================ */
+function sp_A(s){
+  s.setAttribute('viewBox','0 0 440 250');
+  const rows=[['Sweetness',7.4],['Tartness',4.1],['Fruitiness',8.2],['Tropical',8.6],['Boldness',5.2],['Crispness',6.3]];
+  const x0=120,x1=400;const X=v=>x0+(v/10)*(x1-x0);
+  rows.forEach((r,i)=>{const y=40+i*32;
+    add(s,'rect',{x:x0,y:y-5,width:x1-x0,height:10,rx:5,fill:C.ink,'fill-opacity':.06});
+    // category range band
+    const lo=r[1]-1.6,hi=r[1]+1.1;add(s,'rect',{x:X(lo),y:y-5,width:X(hi)-X(lo),height:10,rx:5,fill:C.tint});
+    add(s,'circle',{cx:X(r[1]),cy:y,r:5.5,fill:C.accent});
+    T(s,112,y+4,r[0],{'font-family':'Inter','font-size':11.5,fill:C.ink,'text-anchor':'end'});
+    T(s,X(r[1]),y-10,r[1].toFixed(1),mono({'font-size':8.5,fill:C.accent,'text-anchor':'middle'}));});
+  add(s,'circle',{cx:130,cy:228,r:4,fill:C.accent});T(s,140,231,'GUAVA',mono({'font-size':8,fill:C.muted}));
+  add(s,'rect',{x:210,y:224,width:14,height:8,rx:4,fill:C.tint});T(s,230,231,'CATEGORY RANGE',mono({'font-size':8,fill:C.muted}));
+}
+function sp_B(s){
+  s.setAttribute('viewBox','0 0 440 210');
+  const y=100;
+  add(s,'rect',{x:40,y:y-26,width:150,height:52,rx:10,fill:C.ink,'fill-opacity':.06,stroke:C.line});
+  T(s,115,y-2,'18',Object.assign(fr({'font-size':26,fill:C.muted,'text-anchor':'middle'})));
+  T(s,115,y+16,'MONTHS · TRADITIONAL',mono({'font-size':7.5,fill:C.muted,'text-anchor':'middle'}));
+  // arrow
+  add(s,'line',{x1:198,y1:y,x2:248,y2:y,stroke:C.accent,'stroke-width':2});
+  add(s,'path',{d:`M248 ${y} l-8 -5 v10 z`,fill:C.accent});
+  add(s,'rect',{x:256,y:y-30,width:150,height:60,rx:10,fill:C.accent,'fill-opacity':.1,stroke:C.accent,'stroke-opacity':.4});
+  T(s,331,y-2,'2',Object.assign(fr({'font-size':30,fill:C.accent,'text-anchor':'middle'})));
+  T(s,331,y+18,'MONTHS · WITH TASTRY',mono({'font-size':7.5,fill:C.accent,'text-anchor':'middle'}));
+  T(s,220,180,'TIME TO A VALIDATED GO/NO-GO READ',mono({'font-size':7.5,fill:C.muted2,'text-anchor':'middle'}));
+}
+function sp_C(s){
+  s.setAttribute('viewBox','0 0 440 250');
+  const cols=[{h:'FOODS',items:['Grilled pineapple','Coconut desserts','Spicy tacos','Ceviche']},
+    {h:'DRINKS',items:['Tropical cocktails','Frozen margarita','Hard seltzer','Aguas frescas']},
+    {h:'OCCASIONS',items:['Beach & pool','Backyard BBQ','Festivals','Day drinking']}];
+  cols.forEach((c,i)=>{const x=20+i*140;
+    T(s,x,40,c.h,mono({'font-size':9,fill:C.accent}));
+    add(s,'line',{x1:x,y1:48,x2:x+120,y2:48,stroke:C.line});
+    c.items.forEach((it,j)=>{const y=70+j*30;
+      add(s,'circle',{cx:x+5,cy:y-4,r:2.4,fill:C.accent,'fill-opacity':.6});
+      T(s,x+14,y,it,{'font-family':'Inter','font-size':11,fill:C.ink});});});
+  T(s,20,228,'WHAT THE GUAVA DRINKER OVER-INDEXES ON',mono({'font-size':7.5,fill:C.muted2}));
+}
+function sp_D(s){
+  s.setAttribute('viewBox','0 0 440 230');
+  const cx=160,cy=120;
+  ring(s,cx,cy,72,20,.71,C.accent,.1);
+  T(s,cx,cy-2,'71',Object.assign(fr({'font-size':40,fill:C.accent,'text-anchor':'middle'})));
+  T(s,cx,cy+20,'CSP / 100',mono({'font-size':9,fill:C.muted,'text-anchor':'middle'}));
+  // supporting
+  const lx=290;[['92nd','percentile in category'],['#1','of -196 line on appeal'],['59M','consumers will enjoy']].forEach((r,i)=>{const y=78+i*40;
+    T(s,lx,y,r[0],Object.assign(fr({'font-size':20,fill:C.ink})));
+    T(s,lx,y+15,r[1],mono({'font-size':8,fill:C.muted}));});
+  T(s,40,212,'HEADLINE CONSUMER-APPEAL SCORE + CONTEXT',mono({'font-size':7.5,fill:C.muted2}));
+}
+function sp_E(s){
+  s.setAttribute('viewBox','0 0 440 260');
+  const x0=58,x1=406,y0=26,y1=198;
+  add(s,'rect',{x:x0,y:y0,width:x1-x0,height:y1-y0,fill:C.paper2,opacity:.4});
+  add(s,'line',{x1:(x0+x1)/2,y1:y0,x2:(x0+x1)/2,y2:y1,stroke:C.ink,'stroke-opacity':.12});
+  add(s,'line',{x1:x0,y1:(y0+y1)/2,x2:x1,y2:(y0+y1)/2,stroke:C.ink,'stroke-opacity':.12});
+  T(s,x0+4,y0+12,'NICHE / DISTINCT',mono({'font-size':7,fill:C.muted2}));
+  T(s,x1-4,y0+12,'DISTINCT + BROAD',mono({'font-size':7,fill:C.accent,'text-anchor':'end'}));
+  T(s,x0+4,y1-6,'WEAK',mono({'font-size':7,fill:C.muted2}));
+  T(s,x1-4,y1-6,'BROAD / ME-TOO',mono({'font-size':7,fill:C.muted2,'text-anchor':'end'}));
+  const pts=[{n:'Guava',x:.8,y:.82,acc:1},{n:'HN Cherry',x:.55,y:.5},{n:'WC Mango',x:.4,y:.42},{n:'HN Pineapple',x:.6,y:.38},{n:'Truly',x:.35,y:.3}];
+  const X=v=>x0+v*(x1-x0),Y=v=>y1-v*(y1-y0);
+  pts.forEach(p=>{add(s,'circle',{cx:X(p.x),cy:Y(p.y),r:p.acc?8:5.5,fill:p.acc?C.accent:C.muted,'fill-opacity':p.acc?1:.45});
+    T(s,X(p.x),Y(p.y)-(p.acc?13:10),p.n,Object.assign(fr({'font-size':p.acc?12:9.5,fill:p.acc?C.accent:C.muted,'text-anchor':'middle'})));});
+  T(s,12,(y0+y1)/2,'BROAD APPEAL',Object.assign(mono({'font-size':8,fill:C.muted,'text-anchor':'middle'}),{transform:`rotate(-90 12 ${(y0+y1)/2})`}));
+  T(s,(x0+x1)/2,y1+34,'DISTINCTIVENESS ->',mono({'font-size':8,fill:C.muted,'text-anchor':'middle'}));
+}
+
+/* small multiline text helper */
+function wrapText(s,x,y,str,maxw,attrs,lh){
+  const words=str.split(' ');let line='',yy=y;const approx=(attrs['font-size']||11)*0.56;
+  const flush=t=>{T(s,x,yy,t,attrs);yy+=lh;};
+  words.forEach(w=>{const test=line?line+' '+w:w;if(test.length*approx>maxw&&line){flush(line);line=w;}else line=test;});
+  if(line)flush(line);
+}
+
+/* ============================ build DOM ============================ */
+const STORE_KEY='guava_workshop_v1';
+let state=JSON.parse(localStorage.getItem(STORE_KEY)||'{}'); // {picks:{compId:[optId]}, comments:{compId-optId:text}}
+state.picks=state.picks||{}; state.comments=state.comments||{};
+function save(){localStorage.setItem(STORE_KEY,JSON.stringify(state));}
+
+function tableHTML(d){
+  let h='<table class="data"><thead><tr>';
+  d.cols.forEach(c=>h+=`<th>${c}</th>`);h+='</tr></thead><tbody>';
+  d.rows.forEach(r=>{h+='<tr>';r.forEach(c=>{
+    if(c&&c.t!==undefined)h+=`<td class="${c.acc?'acc':''}" ${c.b?'style="font-weight:600;color:var(--ink)"':''}>${c.t}</td>`;
+    else h+=`<td>${c}</td>`;});h+='</tr>';});
+  h+='</tbody></table>';return h;
+}
+function mkSvgInto(el,draw){const s=svg('0 0 440 250');el.appendChild(s);draw(s);}
+
+const host=document.getElementById('sections');
+COMPS.forEach(m=>{
+  const sec=document.createElement('section');sec.className='comp';sec.id=m.id;
+  const wrap=document.createElement('div');wrap.className='wrap';sec.appendChild(wrap);
+  wrap.innerHTML=`
+    <div class="sec-head">
+      <div class="left">
+        <span class="eyebrow">Component ${m.num}</span>
+        <h2 class="fr">${m.name}<span class="agree">${m.agree}</span></h2>
+        <p class="oneline">${m.oneLine}</p>
+      </div>
+      <div class="qcard">
+        <div class="lab">What this part must do</div>
+        <div class="q">${m.question}</div>
+        <div class="goal"><span class="gi">${m.goal.ic}</span><span class="gt">${m.goal.t}</span></div>
+        <div class="map">${m.map}</div>
+      </div>
+    </div>
+    <div class="block-label">Context <span class="tag">illustrative · for choosing the chart</span></div>
+    <div class="twocol">
+      <div class="panel">
+        <div class="ptitle">${m.context.title}</div>
+        <div class="psub">${m.context.sub}</div>
+        ${tableHTML(m.context)}
+        <div class="src">${m.context.src}</div>
+      </div>
+      <div class="panel goalpanel">
+        <div class="ptitle">What "good" looks like here</div>
+        <div class="psub">The variations on the right all tell the same story; they differ in how directly and how technically they say it.</div>
+        <ul class="glist">
+          <li><span class="ic">+</span><span><b>Pick</b> the one that reads clearest to an SGS executive who has 20 seconds.</span></li>
+          <li><span class="ic">+</span><span><b>Comment</b> if a variation is close but needs a tweak (colors, labels, which products to show).</span></li>
+          <li><span class="ic">+</span><span>You can pick <b>more than one</b> per component if you want options kept open.</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="block-label">${m.id==='supporting'?'Optional components':'Variations'} <span class="tag">${m.id==='supporting'?'pick any to include':'styled for the one-pager · pick your favorite'}</span></div>
+    <div class="opts" id="${m.id}-opts"></div>
+    <div class="caveat"><div class="ct">Read this before you choose</div><p>${m.caveat}</p></div>
+  `;
+  host.appendChild(sec);
+
+  const optHost=document.getElementById(m.id+'-opts');
+  m.options.forEach(o=>{
+    const ckey=m.id+'-'+o.id;
+    const card=document.createElement('div');card.className='opt';card.dataset.metric=m.id;card.dataset.opt=o.id;
+    card.innerHTML=`
+      <div class="ohead"><span class="obadge"><span class="d"></span>Option ${o.id}</span><span class="cbadge">✓ commented</span></div>
+      <h3>${o.title}</h3>
+      <div class="figframe"><div id="${ckey}-fig"></div></div>
+      <div class="figcap">${o.cap}</div>
+      <div class="edu">${o.edu}</div>
+      <div class="actions">
+        <button class="pickbtn">Use this</button>
+        <button class="commentbtn">Comment</button>
+      </div>
+      <div class="commentwrap">
+        <textarea placeholder="What do you like, or what should change? (e.g. 'love this but show Peach too' or 'make the overlap label bigger')"></textarea>
+        <div class="chint">Saved automatically · included when you copy the summary</div>
+      </div>
+    `;
+    optHost.appendChild(card);
+    mkSvgInto(document.getElementById(ckey+'-fig'),o.draw);
+
+    const btn=card.querySelector('.pickbtn');
+    function sync(){const sel=(state.picks[m.id]||[]).includes(o.id);card.classList.toggle('sel',sel);btn.textContent=sel?'✓ Selected':'Use this';
+      card.classList.toggle('hascomment',!!(state.comments[ckey]&&state.comments[ckey].trim()));}
+    btn.addEventListener('click',()=>{
+      state.picks[m.id]=state.picks[m.id]||[];const idx=state.picks[m.id].indexOf(o.id);
+      if(idx>=0)state.picks[m.id].splice(idx,1);else state.picks[m.id].push(o.id);
+      if(!state.picks[m.id].length)delete state.picks[m.id];
+      save();sync();renderPanel();
+    });
+    const cbtn=card.querySelector('.commentbtn'),cwrap=card.querySelector('.commentwrap'),ta=card.querySelector('textarea');
+    ta.value=state.comments[ckey]||'';
+    cbtn.addEventListener('click',()=>{cwrap.classList.toggle('open');if(cwrap.classList.contains('open'))ta.focus();});
+    ta.addEventListener('input',()=>{state.comments[ckey]=ta.value;if(!ta.value.trim())delete state.comments[ckey];save();sync();renderPanel();});
+    sync();
+  });
+});
+
+/* ============================ selection panel ============================ */
+const fab=document.getElementById('selfab'),panel=document.getElementById('selpanel'),
+  cnt=document.getElementById('selcnt'),splist=document.getElementById('splist'),copied=document.getElementById('copied');
+fab.addEventListener('click',()=>panel.classList.toggle('open'));
+function totalPicks(){return Object.values(state.picks).reduce((a,b)=>a+b.length,0);}
+function totalComments(){return Object.keys(state.comments).filter(k=>state.comments[k]&&state.comments[k].trim()).length;}
+function renderPanel(){
+  cnt.textContent=totalPicks()+(totalComments()?('+'+totalComments()):'');
+  let h='';
+  COMPS.forEach(m=>{
+    const ps=(state.picks[m.id]||[]);
+    const labels=ps.map(id=>{const o=m.options.find(x=>x.id===id);return `Option ${id}, ${o?o.title:''}`;});
+    const cmts=m.options.filter(o=>state.comments[m.id+'-'+o.id]&&state.comments[m.id+'-'+o.id].trim())
+      .map(o=>`<div class="cmt"><b>${o.id}:</b> ${escapeHtml(state.comments[m.id+'-'+o.id].trim())}</div>`).join('');
+    if(!labels.length&&!cmts)return;
+    h+=`<div class="sp-m"><div class="mt">${m.num} · ${m.name}</div>
+      <div class="picks">${labels.length?labels.join('<br>'):'<span class="none">no pick yet</span>'}</div>${cmts}</div>`;
+  });
+  splist.innerHTML=h||'<div class="sp-m"><span class="none" style="color:var(--muted2)">Nothing selected yet. Pick a variation under any component.</span></div>';
+}
+function escapeHtml(t){return t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));}
+function summaryText(){
+  let lines=['-196 Guava chart workshop, my picks and comments:',''];
+  COMPS.forEach(m=>{const ps=(state.picks[m.id]||[]);
+    const labels=ps.map(id=>{const o=m.options.find(x=>x.id===id);return `Option ${id} (${o?o.title:''})`;});
+    lines.push(`Component ${m.num} - ${m.name}: ${labels.length?labels.join(', '):'(no pick)'}`);
+    m.options.forEach(o=>{const c=state.comments[m.id+'-'+o.id];if(c&&c.trim())lines.push(`   comment on Option ${o.id}: ${c.trim()}`);});
+  });
+  return lines.join('\n');
+}
+document.getElementById('copybtn').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(summaryText());}catch(e){
+    const ta=document.createElement('textarea');ta.value=summaryText();document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();}
+  copied.style.display='block';setTimeout(()=>copied.style.display='none',2200);
+});
+document.getElementById('clearbtn').addEventListener('click',()=>{
+  if(!confirm('Clear all picks and comments?'))return;
+  state={picks:{},comments:{}};save();
+  document.querySelectorAll('.opt').forEach(c=>{c.classList.remove('sel','hascomment');c.querySelector('.pickbtn').textContent='Use this';
+    const ta=c.querySelector('textarea');if(ta)ta.value='';});
+  renderPanel();
+});
+renderPanel();
+</script>
+</body>
+</html>
